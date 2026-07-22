@@ -491,7 +491,6 @@
         let isFirebaseConnected = false, db = null;
         try { if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_")) { firebase.initializeApp(firebaseConfig); db = firebase.database(); isFirebaseConnected = true; } } catch(e){}
 
-        // 102 TA SAVOLDAN IBORAT KENGAYTIRILGAN BAZA
         const defaultDatabase = {
             easy: {
                 words: [
@@ -529,7 +528,6 @@
                     { en: "Knowledge is power.", uz: "Bilim - bu kuch." },
                     { en: "Time heals all wounds.", uz: "Vaqt barcha jarohatlarni davolaydi." },
                     { en: "Honesty is the best policy.", uz: "Halollik eng yaxshi yo'l." },
-                    { en: "Every dog has its day.", uz:ning navbati keladi },
                     { en: "Beauty is in the eye of the beholder.", uz: "Go'zallik ko'ruvchining ko'zida." },
                     { en: "Rome was not built in a day.", uz: "Rim bir kunda qurilmagan." }
                 ]
@@ -565,8 +563,15 @@
         let database = defaultDatabase, globalUsers = defaultUsers, currentUserName = localStorage.getItem('duolingo_current_user') || "";
 
         function initApp() {
+            // Versiya moslashuvi uchun xotirani tozalash sharti (eski "Yuklanmoqda..." muammosini oldini oladi)
+            if (!localStorage.getItem('duolingo_version_102')) {
+                localStorage.clear();
+                localStorage.setItem('duolingo_version_102', 'true');
+            }
+
             if(localStorage.getItem('local_duolingo_users')) globalUsers = JSON.parse(localStorage.getItem('local_duolingo_users'));
             else localStorage.setItem('local_duolingo_users', JSON.stringify(defaultUsers));
+            
             if(localStorage.getItem('local_duolingo_db')) database = JSON.parse(localStorage.getItem('local_duolingo_db'));
             else localStorage.setItem('local_duolingo_db', JSON.stringify(defaultDatabase));
 
