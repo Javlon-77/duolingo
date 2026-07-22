@@ -491,14 +491,17 @@
         let isFirebaseConnected = false, db = null;
         try { if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_")) { firebase.initializeApp(firebaseConfig); db = firebase.database(); isFirebaseConnected = true; } } catch(e){}
 
+        // KENGAYTIRILGAN KATTA SAVOL BAZASI
         const defaultDatabase = {
             easy: {
                 words: [
                     { en: "Apple", uz: "Olma" }, { en: "Water", uz: "Suv" }, { en: "Book", uz: "Kitob" }, { en: "Cat", uz: "Mushuk" }, { en: "Dog", uz: "It" },
                     { en: "Sun", uz: "Quyosh" }, { en: "Moon", uz: "Oy" }, { en: "Milk", uz: "Sut" }, { en: "House", uz: "Uy" }, { en: "Car", uz: "Mashina" },
-                    { en: "Tree", uz: "Dрахt" }, { en: "Fish", uz: "Baliq" }, { en: "Bird", uz: "Qush" }, { en: "Pen", uz: "Ruchka" }, { en: "Door", uz: "Eshik" },
+                    { en: "Tree", uz: "Daraxt" }, { en: "Fish", uz: "Baliq" }, { en: "Bird", uz: "Qush" }, { en: "Pen", uz: "Ruchka" }, { en: "Door", uz: "Eshik" },
                     { en: "Window", uz: "Deraza" }, { en: "Table", uz: "Stol" }, { en: "Chair", uz: "Stul" }, { en: "Hand", uz: "Qo'l" }, { en: "Eye", uz: "Ko'z" },
-                    { en: "Food", uz: "Ovqat" }, { en: "Bread", uz: "Non" }, { en: "Egg", uz: "Tuxum" }, { en: "Tea", uz: "Choy" }, { en: "Ball", uz: "To'p" }
+                    { en: "Food", uz: "Ovqat" }, { en: "Bread", uz: "Non" }, { en: "Egg", uz: "Tuxum" }, { en: "Tea", uz: "Choy" }, { en: "Ball", uz: "To'p" },
+                    { en: "School", uz: "Maktab" }, { en: "Teacher", uz: "O'qituvchi" }, { en: "Student", uz: "O'quvchi" }, { en: "Friend", uz: "Do'st" }, { en: "Family", uz: "Oila" },
+                    { en: "Father", uz: "Ota" }, { en: "Mother", uz: "Ona" }, { en: "Brother", uz: "Aka / uka" }, { en: "Sister", uz: "Opa / singil" }, { en: "Apple", uz: "Olma" }
                 ],
                 sentences: [
                     { en: "Hello, how are you?", uz: "Salom, qalaysiz?" }, { en: "What is your name?", uz: "Ismingiz nima?" },
@@ -506,7 +509,9 @@
                     { en: "Where are you from?", uz: "Qayerdansiz?" }, { en: "I love programming.", uz: "Men dasturlashni yaxshi ko'raman." },
                     { en: "Open the door.", uz: "Eshikni oching." }, { en: "Close the window.", uz: "Derazani yoping." }, { en: "Open your book.", uz: "Kitobingizni oching." },
                     { en: "What time is it?", uz: "Soat necha bo'ldi?" }, { en: "I don't know.", uz: "Men bilmayman." }, { en: "Speak slower, please.", uz: "Sekinroq gapiring, iltimos." },
-                    { en: "Nice to meet you.", uz: "Tanishganimdan xursandman." }, { en: "Have a nice day.", uz: "Kuningiz xayrli o'tsin." }
+                    { en: "Nice to meet you.", uz: "Tanishganimdan xursandman." }, { en: "Have a nice day.", uz: "Kuningiz xayrli o'tsin." },
+                    { en: "Where is the library?", uz: "Kutubxona qayerda?" }, { en: "I want to learn English.", uz: "Men ingliz tilini o'rganmoqchiman." },
+                    { en: "How much is this?", uz: "Bu qancha turadi?" }, { en: "See you tomorrow.", uz: "Ertagacha ko'rishguncha." }, { en: "Excuse me.", uz: "Kechirasiz." }
                 ]
             },
             medium: {
@@ -518,7 +523,8 @@
                     { en: "Freedom", uz: "Erkinlik" }, { en: "Strength", uz: "Kuch" }, { en: "Courage", uz: "Jasorat" },
                     { en: "Creativity", uz: "Ijodkorlik" }, { en: "Imagination", uz: "Tasavvur" }, { en: "Memory", uz: "Xotira" },
                     { en: "Solution", uz: "Yechim" }, { en: "Question", uz: "Savol" }, { en: "Answer", uz: "Javob" },
-                    { en: "Future", uz: "Kelajak" }, { en: "Present", uz: "Hozirgi vaqt" }, { en: "History", uz: "Tarix" }, { en: "Culture", uz: "Madaniyat" }
+                    { en: "Future", uz: "Kelajak" }, { en: "Present", uz: "Hozirgi vaqt" }, { en: "History", uz: "Tarix" }, { en: "Culture", uz: "Madaniyat" },
+                    { en: "Discovery", uz: "Kashfiyot" }, { en: "Invention", uz: "Ixtiro" }, { en: "Economy", uz: "Iqtisodiyot" }, { en: "Society", uz: "Jamiyat" }
                 ],
                 sentences: [
                     { en: "Practice makes perfect.", uz: "Amaliyot mukammallikka yetaklaydi." },
@@ -529,7 +535,8 @@
                     { en: "Time heals all wounds.", uz: "Vaqt barcha jarohatlarni davolaydi." },
                     { en: "Honesty is the best policy.", uz: "Halollik eng yaxshi yo'l." },
                     { en: "Beauty is in the eye of the beholder.", uz: "Go'zallik ko'ruvchining ko'zida." },
-                    { en: "Rome was not built in a day.", uz: "Rim bir kunda qurilmagan." }
+                    { en: "Rome was not built in a day.", uz: "Rim bir kunda qurilmagan." },
+                    { en: "Failure is the stepping stone to success.", uz: "Muvaffaqiyatsizlik muvaffaqiyatga eltuvchi qadamdir." }
                 ]
             },
             hard: {
@@ -540,7 +547,7 @@
                     { en: "Pragmatic", uz: "Pragmatik" }, { en: "Nostalgia", uz: "Sog'inish (nostalgiya)" }, { en: "Altruism", uz: "Boshqalarni o'ylash" },
                     { en: "Cacophony", uz: "Yoqimsiz tovushlar" }, { en: "Ebullient", uz: "Jo'shqin" }, { en: "Fastidious", uz: "O'ta talabchan" },
                     { en: "Garrulous", uz: "Sergap" }, { en: "Iconoclast", uz: "An'analarga qarshi chiquvchi" }, { en: "Juxtapose", uz: "Yonma-yon qo'ymoq" },
-                    { en: "Labyrinth", uz: "Labirint" }, { en: "Nefarious", uz: "Tuban / yovuz" }
+                    { en: "Labyrinth", uz: "Labirint" }, { en: "Nefarious", uz: "Tuban / yovuz" }, { en: "Sycophant", uz:ag'namachi / xushomadgo'y" }
                 ],
                 sentences: [
                     { en: "Time is money.", uz: "Vaqt - bu pul." },
@@ -563,10 +570,9 @@
         let database = defaultDatabase, globalUsers = defaultUsers, currentUserName = localStorage.getItem('duolingo_current_user') || "";
 
         function initApp() {
-            // Versiya moslashuvi uchun xotirani tozalash sharti (eski "Yuklanmoqda..." muammosini oldini oladi)
-            if (!localStorage.getItem('duolingo_version_102')) {
+            if (!localStorage.getItem('duolingo_version_103')) {
                 localStorage.clear();
-                localStorage.setItem('duolingo_version_102', 'true');
+                localStorage.setItem('duolingo_version_103', 'true');
             }
 
             if(localStorage.getItem('local_duolingo_users')) globalUsers = JSON.parse(localStorage.getItem('local_duolingo_users'));
@@ -603,7 +609,9 @@
                 localStorage.setItem('duolingo_current_user', currentUserName);
                 currentIndex = 0; shuffledIndices = [];
                 closeAuthModal(); updateUI(); loadQuestion();
-            } else alert("❌ Ism yoki parol noto'g'ri!");
+            } else {
+                alert("❌ Parol noto'g'ri yoki foydalanuvchi topilmadi!");
+            }
         }
 
         function handleRegister() {
@@ -633,7 +641,7 @@
             if (!oldPassPrompt) return;
 
             if (oldPassPrompt.trim().toLowerCase() !== user.pass.toLowerCase()) {
-                return alert("❌ Eski parol noto'g'ri! Profil o'zgartirilmadi.");
+                return alert("❌ Parol noto'g'ri! Profil o'zgartirilmadi.");
             }
 
             let newName = document.getElementById('profile-display-name').value.trim();
@@ -719,14 +727,46 @@
             document.getElementById('check-btn').innerText = "Tekshirish"; document.getElementById('check-btn').disabled = true; isAnswerChecked = false;
         }
 
+        // Ovozli effektlar (Web Audio API orqali sintez qilinadi)
+        function playSound(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+                    osc.frequency.setValueAtTime(880, ctx.currentTime + 0.1); // A5
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.start(); osc.stop(ctx.currentTime + 0.3);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, ctx.currentTime);
+                    osc.frequency.setValueAtTime(100, ctx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.start(); osc.stop(ctx.currentTime + 0.3);
+                }
+            } catch(e) {}
+        }
+
         function checkAnswer() {
             let user = globalUsers[currentUserName];
             if(document.getElementById('check-btn').innerText === "DAVOM ETISH") { currentIndex++; loadQuestion(); updateUI(); return; }
             
             let q = database[currentDifficulty][currentCategory][shuffledIndices[currentIndex]];
             let f = document.getElementById('feedback-box'); isAnswerChecked = true;
-            if(generatedOptions[selectedOptionIndex] === q.uz) { f.className="feedback correct"; f.innerText="🎉 To'g'ri!"; user.xp+=10; user.gems+=2; }
-            else { f.className="feedback wrong"; f.innerText=`❌ Noto'g'ri! Javob: ${q.uz}`; user.hearts--; }
+            
+            if(generatedOptions[selectedOptionIndex] === q.uz) {
+                f.className="feedback correct"; f.innerText="🎉 To'g'ri!"; user.xp+=10; user.gems+=2;
+                playSound('correct');
+            } else {
+                f.className="feedback wrong"; f.innerText=`❌ Noto'g'ri! Javob: ${q.uz}`; user.hearts--;
+                playSound('wrong');
+            }
             f.style.display="flex"; document.getElementById('check-btn').innerText="DAVOM ETISH"; syncUserToFirebase(); updateUI();
         }
 
@@ -741,7 +781,16 @@
         }
         function closeLeaderboard() { document.getElementById('leaderboard-modal').style.display='none'; }
 
-        function openAdminScreen() { if(prompt("Admin paroli:")==="admin77") { document.getElementById('admin-screen').style.display='flex'; renderAdminUsers(); } }
+        function openAdminScreen() {
+            let p = prompt("Admin parolini kiriting:");
+            if (p === null) return;
+            if (p.trim() === "Alpha31") {
+                document.getElementById('admin-screen').style.display='flex';
+                renderAdminUsers();
+            } else {
+                alert("❌ Parol noto'g'ri!");
+            }
+        }
         function closeAdminScreen() { document.getElementById('admin-screen').style.display='none'; updateUI(); loadQuestion(); }
 
         function renderAdminUsers() {
