@@ -352,7 +352,7 @@
             <div class="user-card">
                 <div>
                     <div style="font-size: 10px; color: #afafaf; font-weight: 700;">FOYDALANUVCHI:</div>
-                    <div class="user-name" id="user-display-name">Yuklanmoqda...</div>
+                    <div class="user-name" id="user-display-name">Javlon</div>
                 </div>
                 <button class="switch-user-btn" onclick="openAuthModal()">Almashish</button>
             </div>
@@ -501,7 +501,7 @@
                     { en: "Window", uz: "Deraza" }, { en: "Table", uz: "Stol" }, { en: "Chair", uz: "Stul" }, { en: "Hand", uz: "Qo'l" }, { en: "Eye", uz: "Ko'z" },
                     { en: "Food", uz: "Ovqat" }, { en: "Bread", uz: "Non" }, { en: "Egg", uz: "Tuxum" }, { en: "Tea", uz: "Choy" }, { en: "Ball", uz: "To'p" },
                     { en: "School", uz: "Maktab" }, { en: "Teacher", uz: "O'qituvchi" }, { en: "Student", uz: "O'quvchi" }, { en: "Friend", uz: "Do'st" }, { en: "Family", uz: "Oila" },
-                    { en: "Father", uz: "Ota" }, { en: "Mother", uz: "Ona" }, { en: "Brother", uz: "Aka / uka" }, { en: "Sister", uz: "Opa / singil" }, { en: "Apple", uz: "Olma" }
+                    { en: "Father", uz: "Ota" }, { en: "Mother", uz: "Ona" }, { en: "Brother", uz: "Aka / uka" }, { en: "Sister", uz: "Opa / singil" }
                 ],
                 sentences: [
                     { en: "Hello, how are you?", uz: "Salom, qalaysiz?" }, { en: "What is your name?", uz: "Ismingiz nima?" },
@@ -547,7 +547,7 @@
                     { en: "Pragmatic", uz: "Pragmatik" }, { en: "Nostalgia", uz: "Sog'inish (nostalgiya)" }, { en: "Altruism", uz: "Boshqalarni o'ylash" },
                     { en: "Cacophony", uz: "Yoqimsiz tovushlar" }, { en: "Ebullient", uz: "Jo'shqin" }, { en: "Fastidious", uz: "O'ta talabchan" },
                     { en: "Garrulous", uz: "Sergap" }, { en: "Iconoclast", uz: "An'analarga qarshi chiquvchi" }, { en: "Juxtapose", uz: "Yonma-yon qo'ymoq" },
-                    { en: "Labyrinth", uz: "Labirint" }, { en: "Nefarious", uz: "Tuban / yovuz" }, { en: "Sycophant", uz:ag'namachi / xushomadgo'y" }
+                    { en: "Labyrinth", uz: "Labirint" }, { en: "Nefarious", uz: "Tuban / yovuz" }
                 ],
                 sentences: [
                     { en: "Time is money.", uz: "Vaqt - bu pul." },
@@ -570,16 +570,31 @@
         let database = defaultDatabase, globalUsers = defaultUsers, currentUserName = localStorage.getItem('duolingo_current_user') || "";
 
         function initApp() {
-            if (!localStorage.getItem('duolingo_version_103')) {
+            // Versiya yangilanganda eski xotirani tozalash va Javlonni avtomatik tanlash
+            if (!localStorage.getItem('duolingo_version_104')) {
                 localStorage.clear();
-                localStorage.setItem('duolingo_version_103', 'true');
+                localStorage.setItem('duolingo_version_104', 'true');
             }
 
+            if (!localStorage.getItem('duolingo_current_user')) {
+                localStorage.setItem('duolingo_current_user', 'Javlon');
+            }
+
+            currentUserName = localStorage.getItem('duolingo_current_user');
+
             if(localStorage.getItem('local_duolingo_users')) globalUsers = JSON.parse(localStorage.getItem('local_duolingo_users'));
-            else localStorage.setItem('local_duolingo_users', JSON.stringify(defaultUsers));
+            else {
+                globalUsers = defaultUsers;
+                localStorage.setItem('local_duolingo_users', JSON.stringify(defaultUsers));
+            }
             
             if(localStorage.getItem('local_duolingo_db')) database = JSON.parse(localStorage.getItem('local_duolingo_db'));
             else localStorage.setItem('local_duolingo_db', JSON.stringify(defaultDatabase));
+
+            if (!globalUsers[currentUserName]) {
+                currentUserName = "Javlon";
+                localStorage.setItem('duolingo_current_user', currentUserName);
+            }
 
             if (isFirebaseConnected) {
                 db.ref('database').on('value', s => { if(s.exists()){ database = s.val(); localStorage.setItem('local_duolingo_db', JSON.stringify(database)); } loadAppState(); });
@@ -588,8 +603,8 @@
         }
 
         function loadAppState() {
-            if (!currentUserName || !globalUsers[currentUserName]) openAuthModal(false);
-            else { updateUI(); if (shuffledIndices.length === 0) loadQuestion(); }
+            updateUI(); 
+            if (shuffledIndices.length === 0) loadQuestion();
         }
 
         function openAuthModal(allowCancel = true) {
@@ -737,8 +752,8 @@
                 
                 if (type === 'correct') {
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
-                    osc.frequency.setValueAtTime(880, ctx.currentTime + 0.1); // A5
+                    osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+                    osc.frequency.setValueAtTime(880, ctx.currentTime + 0.1);
                     gain.gain.setValueAtTime(0.1, ctx.currentTime);
                     gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
                     osc.start(); osc.stop(ctx.currentTime + 0.3);
@@ -784,7 +799,7 @@
         function openAdminScreen() {
             let p = prompt("Admin parolini kiriting:");
             if (p === null) return;
-            if (p.trim() === "Alpha31") {
+            if (p.trim() === "admin123") {
                 document.getElementById('admin-screen').style.display='flex';
                 renderAdminUsers();
             } else {
