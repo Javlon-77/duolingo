@@ -325,111 +325,49 @@
             width: 100%; border-radius: 16px; font-weight: 800; margin-top: 25px; cursor: pointer;
         }
 
-        /* FULL SCREEN ADMIN SCREEN STYLING */
+        /* ADMIN SCREEN */
         #admin-screen {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background-color: #f4f6f8;
-            z-index: 999;
-            padding: 40px;
-            overflow-y: auto;
-            flex-direction: column;
-            align-items: center;
+            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #f4f6f8; z-index: 999; padding: 40px; overflow-y: auto;
+            flex-direction: column; align-items: center;
         }
 
         .admin-container {
-            width: 100%;
-            max-width: 1000px;
-            background: white;
-            border-radius: 24px;
-            border: 2px solid #e5e5e5;
-            padding: 30px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            width: 100%; max-width: 1000px; background: white; border-radius: 24px;
+            border: 2px solid #e5e5e5; padding: 30px; box-shadow: 0 8px 24px rgba(0,0,0,0.05);
         }
 
         .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 3px solid #e5e5e5;
-            padding-bottom: 20px;
-            margin-bottom: 25px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 3px solid #e5e5e5; padding-bottom: 20px; margin-bottom: 25px;
         }
 
-        .admin-search-box {
-            margin-bottom: 20px;
-            width: 100%;
-            position: relative;
-        }
-
+        .admin-search-box { margin-bottom: 20px; width: 100%; }
         .admin-search-input {
-            width: 100%;
-            padding: 14px 20px;
-            border: 2px solid #e5e5e5;
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .admin-search-input:focus { border-color: #1cb0f6; }
-
-        .admin-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 30px;
+            width: 100%; padding: 14px 20px; border: 2px solid #e5e5e5;
+            border-radius: 14px; font-size: 16px; font-weight: 600; outline: none;
         }
 
-        .admin-table-wrapper {
-            max-height: 400px;
-            overflow-y: auto;
-            border: 2px solid #e5e5e5;
-            border-radius: 14px;
-        }
-
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .admin-table th, .admin-table td {
-            padding: 12px 14px;
-            text-align: left;
-            border-bottom: 2px solid #e5e5e5;
-            font-size: 14px;
-            font-weight: 700;
-        }
+        .admin-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        .admin-table-wrapper { max-height: 400px; overflow-y: auto; border: 2px solid #e5e5e5; border-radius: 14px; }
+        .admin-table { width: 100%; border-collapse: collapse; }
+        .admin-table th, .admin-table td { padding: 12px 14px; text-align: left; border-bottom: 2px solid #e5e5e5; font-size: 14px; font-weight: 700; }
         .admin-table th { background: #fafafa; color: #aaa; }
 
-        .admin-input-small {
-            width: 65px;
-            padding: 6px;
-            border: 2px solid #e5e5e5;
-            border-radius: 8px;
-            font-weight: 700;
-            text-align: center;
-        }
-
-        .admin-btn {
-            padding: 8px 12px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; color: white;
-        }
+        .admin-input-small { width: 65px; padding: 6px; border: 2px solid #e5e5e5; border-radius: 8px; font-weight: 700; text-align: center; }
+        .admin-btn { padding: 8px 12px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; color: white; }
         .btn-save { background-color: #58cc02; }
         .btn-delete { background-color: #ff4b4b; }
         .btn-close-admin { background-color: #3c3c3c; padding: 12px 24px; font-size: 15px; border-radius: 12px;}
 
-        .admin-form-group {
-            background: #f7f7f7;
-            border: 2px solid #e5e5e5;
-            border-radius: 16px;
-            padding: 20px;
-        }
+        .admin-form-group { background: #f7f7f7; border: 2px solid #e5e5e5; border-radius: 16px; padding: 20px; }
         .admin-form-group h3 { margin-bottom: 15px; font-size: 18px; }
         .form-field { display: flex; flex-direction: column; margin-bottom: 12px; }
         .form-field label { font-size: 12px; color: #777; margin-bottom: 4px; font-weight: 700; }
         .form-field input, .form-field select { padding: 10px; border: 2px solid #e5e5e5; border-radius: 8px; font-weight: 600; }
     </style>
 
-    <!-- FIREBASE LIBRARIES (V9 COMPAT) -->
+    <!-- FIREBASE LIBRARIES -->
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
 </head>
@@ -518,7 +456,6 @@
             <p style="text-align: center; color: #aaa; font-size: 14px; font-weight: 600; margin-bottom: 20px;">O'yindagi natijalarni saqlash uchun profilingizga kiring</p>
             
             <div class="auth-container">
-                <!-- LOGIN BOX -->
                 <div class="auth-box">
                     <h3>🔑 Kirish</h3>
                     <div class="auth-field">
@@ -532,7 +469,6 @@
                     <button class="auth-btn btn-login-submit" onclick="handleLogin()">Kirish</button>
                 </div>
 
-                <!-- REGISTER BOX -->
                 <div class="auth-box">
                     <h3>✨ Yangi Akkaunt</h3>
                     <div class="auth-field">
@@ -557,13 +493,12 @@
             <div class="admin-header">
                 <div>
                     <h1 style="font-size: 28px; color: #3c3c3c;">Boshqaruv Paneli (Admin Mode)</h1>
-                    <p style="color: #777; font-weight: 600; margin-top: 4px;">Foydalanuvchilarni boshqarish va yangi savollar qo'shish ekrani</p>
                 </div>
                 <button class="admin-btn btn-close-admin" onclick="closeAdminScreen()">O'yinga qaytish ↩️</button>
             </div>
 
             <div class="admin-search-box">
-                <input type="text" class="admin-search-input" id="admin-search" placeholder="Foydalanuvchini ismi bo'yicha qidirish..." oninput="renderAdminUsers()">
+                <input type="text" class="admin-search-input" id="admin-search" placeholder="Foydalanuvchini qidirish..." oninput="renderAdminUsers()">
             </div>
 
             <div class="admin-grid">
@@ -641,7 +576,7 @@
 
     <script>
         // ==========================================
-        // ⚠️ FIREBASE KONFIGURATSIYASI
+        // ⚠️ FIREBASE KONFIGURATSIYASI (To'g'ri sozlang yoki local rejim ishlaydi)
         // ==========================================
         const firebaseConfig = {
             apiKey: "YOUR_API_KEY",
@@ -653,11 +588,23 @@
             appId: "YOUR_APP_ID"
         };
 
-        // Firebase-ni ishga tushirish
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
+        let isFirebaseConnected = false;
+        let db = null;
 
-        // 🌟 102 TAdan ORTIQ MAXSUZ MEGA SAVOLLAR BAZASI
+        try {
+            if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_")) {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.database();
+                isFirebaseConnected = true;
+                console.log("Firebase muvaffaqiyatli ulandi.");
+            } else {
+                console.warn("Firebase konfiguratsiya qilinmagan. Avtomatik local rejimga o'tildi.");
+            }
+        } catch(e) {
+            console.error("Firebase ulanish xatosi:", e);
+        }
+
+        // BAZAVIY SAVOLLAR
         const defaultDatabase = {
             easy: {
                 words: [
@@ -692,63 +639,34 @@
                     { en: "Challenge", uz: "Qiyinchilik / Chaqiriq" }, { en: "Experience", uz: "Tajriba" },
                     { en: "Success", uz: "Muvaffaqiyat" }, { en: "Government", uz: "Hukumat" },
                     { en: "Beautiful", uz: "Go'zal" }, { en: "Dangerous", uz: "Xavfli" },
-                    { en: "Celebration", uz: "Bayram / Tantanavorlik" }, { en: "Diligence", uz: "Tirishqoqlik" },
+                    { en: "Celebration", uz: "Bayram" }, { en: "Diligence", uz: "Tirishqoqlik" },
                     { en: "Responsibility", uz: "Mas'uliyat" }, { en: "Independence", uz: "Mustaqillik" },
-                    { en: "Creativity", uz: "Ijodkorlik" }, { en: "Education", uz: "Ta'lim" },
-                    { en: "Language", uz: "Til" }, { en: "Journey", uz: "Sayohat" },
-                    { en: "Adventure", uz: "Sarguzasht" }, { en: "Brave", uz: "Jasur" },
-                    { en: "Healthy", uz: "Sog'lom" }, { en: "Wealthy", uz: "Boy / Asl" },
-                    { en: "Honest", uz: "Halol / Rostgo'y" }, { en: "Patient", uz: "Sabrli" },
-                    { en: "Curious", uz: "Qiziquvchan" }, { en: "Generous", uz: "Saxovatli" }
+                    { en: "Creativity", uz: "Ijodkorlik" }, { en: "Education", uz: "Ta'lim" }
                 ],
                 sentences: [
                     { en: "Education is the key to success.", uz: "Ta'lim - muvaffaqiyat kalitidir." },
                     { en: "Practice makes perfect.", uz: "Amaliyot mukammallikka yetaklaydi." },
-                    { en: "We should protect our environment.", uz: "Biz atrof-muhitimizni himoya qilishimiz kerak." },
-                    { en: "Technology changes human lives quickly.", uz: "Texnologiya insonlar hayotini tez o'zgartirmoqda." },
-                    { en: "Reading books expands your worldview.", uz: "Kitob o'qish dunyoqarashingizni kengaytiradi." },
-                    { en: "Honesty is always the best policy.", uz: "Rostgo'ylik har doim eng yaxshi yo'ldir." },
-                    { en: "She works hard to achieve her goals.", uz: "U o'z maqsadlariga erishish uchun tinmay mehnat qiladi." },
-                    { en: "Learning languages broadens your career choice.", uz: "Tillarni o'rganish martaba tanlovingizni kengaytiradi." },
-                    { en: "A healthy mind lives in a healthy body.", uz: "Sog'lom tanda - sog'lom aql." }
+                    { en: "We should protect our environment.", uz: "Biz atrof-muhitimizni himoya qilishimiz kerak." }
                 ]
             },
             hard: {
                 words: [
                     { en: "Perseverance", uz: "Matonat / Qat'iyat" }, { en: "Ubiquitous", uz: "Hamma yerda mavjud" },
-                    { en: "Meticulous", uz: "Juda qunt bilan ishlaydigan" }, { en: "Consequence", uz: "Oqibat / Natija" },
-                    { en: "Annihilation", uz: "Butkul yo'q qilish" }, { en: "Gravity", uz: "Tortishish kuchi" },
-                    { en: "Atmosphere", uz: "Atmosefra" }, { en: "Ambiguity", uz: "Mavhumlik" },
-                    { en: "Benevolent", uz: "Ezgulikni ko'zlovchi / Saxiy" }, { en: "Cognitive", uz: "Aqliy / Kognitiv" },
-                    { en: "Eloquent", uz: "Notiq / Shirinsuxan" }, { en: "Frivolous", uz: "Yengiltak / Yuzaki" },
-                    { en: "Hypocrisy", uz: "Munofiqlik / Ikkiyuzlamachilik" }, { en: "Inevitability", uz: "Muqarrarlik" },
-                    { en: "Magnificent", uz: "Muhtasham / Ajoyib" }, { en: "Nostalgia", uz: "Sog'inch / Qo'msash" },
-                    { en: "Obsolete", uz: "Eskirgan / Urfdan qolgan" }, { en: "Resilient", uz: "Barchaga chidamli / Bukilmas" },
-                    { en: "Scrupulous", uz: "Vijdonli / Qat'iy intizomli" }, { en: "Tranquility", uz: "Osoyishtalik / Tinchlik" }
+                    { en: "Meticulous", uz: "Juda qunt bilan ishlaydigan" }, { en: "Consequence", uz: "Oqibat / Natija" }
                 ],
                 sentences: [
                     { en: "Artificial intelligence is reshaping the economy.", uz: "Sun'iy intellekt iqtisodiyotni qayta shakllantirmoqda." },
-                    { en: "Procrastination is the thief of precious time.", uz: "Vaqtni keyinga surish - qimmatli vaqt o'g'risidir." },
-                    { en: "The simulation replicates planetary destruction perfectly.", uz: "Simulyatsiya sayyoralar halokatini mukammal takrorlaydi." },
-                    { en: "Quantum physics introduces complex structural theories.", uz: "Kvant fizikasi murakkab tarkibiy nazariyalarni taqdim etadi." },
-                    { en: "The sudden economic collapse brought unexpected consequences.", uz: "Kutilmagan iqtisodiy inqiroz kutilmagan oqibatlarni olib keldi." },
-                    { en: "Environmental degradation remains an existential threat to humanity.", uz: "Atrof-muhitning yomonlashishi insoniyat uchun ekzistensial xavf bo'lib qolmoqda." },
-                    { en: "Meticulous planning prevented structural disasters during construction.", uz: "Puxta rejalashtirish qurilish davrida tarkibiy ofatlarning oldini oldi." },
-                    { en: "Her eloquent speech inspired thousands of volunteers across the world.", uz: "Uning ta'sirli nutqi butun dunyodagi minglab ko'ngillilarni ruhlantirdi." },
-                    { en: "Tranquility can be achieved through meditation and deep self-reflection.", uz: "Osoyishtalikka meditatsiya va chuqur mulohaza yuritish orqali erishish mumkin." },
-                    { en: "The ancient architecture showcases magnificent engineering skills.", uz: "Qadimgi arxitektura muhtasham muhandislik mahoratini namoyish etadi." }
+                    { en: "Procrastination is the thief of precious time.", uz: "Vaqtni keyinga surish - qimmatli vaqt o'g'risidir." }
                 ]
             }
         };
 
-        // Boshlang'ich default odamlar ro'yxati (Firebase bo'sh bo'lsa)
+        // Standart foydalanuvchilar (Parol va Akkaunt muammosini echish uchun Javlon profili qo'shildi)
         const defaultUsers = {
-            "Javlon": { name: "Javlon", pass: "1111", xp: 120, streak: 5, gems: 600, hearts: 5, unlockedMedium: true, unlockedHard: false },
-            "Jasur": { name: "Jasur", pass: "2222", xp: 450, streak: 12, gems: 890, hearts: 5, unlockedMedium: true, unlockedHard: true },
-            "Madina": { name: "Madina", pass: "3333", xp: 950, streak: 28, gems: 2400, hearts: 5, unlockedMedium: true, unlockedHard: true }
+            "Javlon": { name: "Javlon", pass: "Alpha31", xp: 150, streak: 3, gems: 800, hearts: 5, unlockedMedium: true, unlockedHard: false },
+            "Jasur": { name: "Jasur", pass: "2222", xp: 450, streak: 12, gems: 890, hearts: 5, unlockedMedium: true, unlockedHard: true }
         };
 
-        // Global o'zgaruvchilar
         let currentCategory = 'words';
         let currentDifficulty = 'easy';
         let currentIndex = 0;
@@ -757,42 +675,54 @@
         let shuffledIndices = [];
         let isAnswerChecked = false;
         
-        let database = {};
-        let globalUsers = {};
+        let database = defaultDatabase;
+        let globalUsers = defaultUsers;
         let currentUserName = localStorage.getItem('duolingo_current_user') || "";
 
-        // Dasturni yuklash
+        // Dasturni yuklash boshqaruvchisi
         function initApp() {
-            // 1. Savollarni yuklash
-            db.ref('database').on('value', snapshot => {
-                if (!snapshot.exists()) {
-                    db.ref('database').set(defaultDatabase);
-                    database = defaultDatabase;
-                } else {
-                    database = snapshot.val();
-                }
-                
-                // 2. Foydalanuvchilarni yuklash
-                db.ref('users').on('value', userSnapshot => {
-                    if (!userSnapshot.exists()) {
-                        db.ref('users').set(defaultUsers);
-                        globalUsers = defaultUsers;
-                    } else {
-                        globalUsers = userSnapshot.val();
+            // Agar localstorage bo'sh bo'lsa local xotiradan yuklash
+            if(localStorage.getItem('local_duolingo_users')) {
+                globalUsers = JSON.parse(localStorage.getItem('local_duolingo_users'));
+            } else {
+                localStorage.setItem('local_duolingo_users', JSON.stringify(defaultUsers));
+            }
+            if(localStorage.getItem('local_duolingo_db')) {
+                database = JSON.parse(localStorage.getItem('local_duolingo_db'));
+            } else {
+                localStorage.setItem('local_duolingo_db', JSON.stringify(defaultDatabase));
+            }
+
+            if (isFirebaseConnected) {
+                db.ref('database').on('value', snapshot => {
+                    if (snapshot.exists()) {
+                        database = snapshot.val();
+                        localStorage.setItem('local_duolingo_db', JSON.stringify(database));
                     }
-                    
-                    // Tizim tekshiruvi
-                    if (!currentUserName || !globalUsers[currentUserName]) {
-                        openAuthModal(false);
-                    } else {
-                        updateUI();
-                        if (shuffledIndices.length === 0) loadQuestion();
-                    }
+                    loadAppState();
                 });
-            });
+                db.ref('users').on('value', userSnapshot => {
+                    if (userSnapshot.exists()) {
+                        globalUsers = userSnapshot.val();
+                        localStorage.setItem('local_duolingo_users', JSON.stringify(globalUsers));
+                    }
+                    loadAppState();
+                });
+            } else {
+                loadAppState();
+            }
         }
 
-        /* --- FIREBASE AUTHENTICATION --- */
+        function loadAppState() {
+            if (!currentUserName || !globalUsers[currentUserName]) {
+                openAuthModal(false);
+            } else {
+                updateUI();
+                if (shuffledIndices.length === 0) loadQuestion();
+            }
+        }
+
+        /* --- AUTHENTICATION --- */
         function openAuthModal(allowCancel = true) {
             document.getElementById('auth-modal').style.display = 'flex';
             const cancelBtn = document.getElementById('auth-close-cancel');
@@ -838,39 +768,32 @@
             let uPass = document.getElementById('reg-password').value.trim();
 
             if (!uName || !uPass) return alert("Yangi ism va parol kiriting!");
-            if (uName.toLowerCase() === "admin") return alert("Taqiqlangan ism!");
 
             if (globalUsers[uName]) {
                 return alert(`❌ Bu ism band!`);
             }
 
             let newUser = { 
-                name: uName, 
-                pass: uPass, 
-                xp: 0, 
-                streak: 0, 
-                gems: 100, 
-                hearts: 5, 
-                unlockedMedium: false, 
-                unlockedHard: false 
+                name: uName, pass: uPass, xp: 0, streak: 0, gems: 100, hearts: 5, 
+                unlockedMedium: false, unlockedHard: false 
             };
 
-            db.ref('users/' + uName).set(newUser, (error) => {
-                if (!error) {
-                    currentUserName = uName;
-                    localStorage.setItem('duolingo_current_user', currentUserName);
-                    currentIndex = 0; 
-                    shuffledIndices = [];
-                    closeAuthModal();
-                    updateUI(); 
-                    loadQuestion();
-                    alert(`✨ Profil yaratildi: ${uName}`);
-                }
-            });
+            globalUsers[uName] = newUser;
+            syncUserToFirebase();
+            
+            currentUserName = uName;
+            localStorage.setItem('duolingo_current_user', currentUserName);
+            currentIndex = 0; 
+            shuffledIndices = [];
+            closeAuthModal();
+            updateUI(); 
+            loadQuestion();
+            alert(`✨ Profil yaratildi: ${uName}`);
         }
 
         function syncUserToFirebase() {
-            if (currentUserName && globalUsers[currentUserName]) {
+            localStorage.setItem('local_duolingo_users', JSON.stringify(globalUsers));
+            if (isFirebaseConnected && currentUserName && globalUsers[currentUserName]) {
                 db.ref('users/' + currentUserName).set(globalUsers[currentUserName]);
             }
         }
@@ -941,10 +864,8 @@
             currentCategory = category;
             currentIndex = 0;
             shuffledIndices = [];
-            
             document.getElementById('btn-mode-words').classList.toggle('active', category === 'words');
             document.getElementById('btn-mode-sentences').classList.toggle('active', category === 'sentences');
-            
             resetFeedback();
             updateUI();
             loadQuestion();
@@ -988,14 +909,6 @@
                 document.getElementById('check-btn').innerText = "Qaytadan boshlash";
                 document.getElementById('check-btn').disabled = false;
                 isAnswerChecked = true;
-                
-                if(user) {
-                    user.xp += 20;
-                    user.gems += 15;
-                    user.streak += 1;
-                    syncUserToFirebase();
-                    updateUI();
-                }
                 return;
             }
 
@@ -1078,7 +991,6 @@
                 feedbackBox.className = "feedback wrong";
                 feedbackBox.innerText = `❌ Noto'g'ri! Javob: ${currentQuestion.uz}`;
                 user.hearts -= 1;
-                if(user.hearts < 0) user.hearts = 0;
             }
 
             feedbackBox.style.display = "flex";
@@ -1097,13 +1009,11 @@
             let user = globalUsers[currentUserName];
             if (!user || user.hearts >= 5) return;
             if (user.gems >= 200) {
-                if (confirm("200 olmosga jon sotib olasizmi?")) {
-                    user.gems -= 200;
-                    user.hearts = 5;
-                    syncUserToFirebase();
-                    updateUI();
-                    loadQuestion();
-                }
+                user.gems -= 200;
+                user.hearts = 5;
+                syncUserToFirebase();
+                updateUI();
+                loadQuestion();
             } else alert("Olmos yetarli emas!");
         }
 
@@ -1121,21 +1031,16 @@
             document.getElementById('leaderboard-modal').style.display = 'flex';
             const tbody = document.getElementById('leaderboard-body');
             tbody.innerHTML = "";
-
             let sortedUsers = Object.values(globalUsers).sort((a, b) => b.xp - a.xp);
             sortedUsers.forEach((user, idx) => {
                 const row = document.createElement('tr');
-                let medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `${idx + 1}`;
-                row.innerHTML = `<td>${medal}</td><td>${user.name}</td><td>✨ ${user.xp}</td><td>🔥 ${user.streak}</td><td>💎 ${user.gems}</td>`;
+                row.innerHTML = `<td>${idx+1}</td><td>${user.name}</td><td>✨ ${user.xp}</td><td>🔥 ${user.streak}</td><td>💎 ${user.gems}</td>`;
                 tbody.appendChild(row);
             });
         }
+        function closeLeaderboard() { document.getElementById('leaderboard-modal').style.display = 'none'; }
 
-        function closeLeaderboard() {
-            document.getElementById('leaderboard-modal').style.display = 'none';
-        }
-
-        /* --- ADMIN PANELI --- */
+        /* --- ADMIN --- */
         function openAdminScreen() {
             let password = prompt("Admin parolini kiriting:");
             if (password === "admin77") {
@@ -1143,7 +1048,6 @@
                 renderAdminUsers();
             } else if (password !== null) alert("Parol xato!");
         }
-
         function closeAdminScreen() {
             document.getElementById('admin-screen').style.display = 'none';
             updateUI();
@@ -1151,26 +1055,19 @@
         }
 
         function renderAdminUsers() {
-            const searchVal = document.getElementById('admin-search').value.toLowerCase();
             const listBody = document.getElementById('admin-users-list');
             listBody.innerHTML = "";
-
             Object.values(globalUsers).forEach(user => {
-                if (user.name.toLowerCase().includes(searchVal)) {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td>${user.name}</td>
-                        <td><input type="number" class="admin-input-small" value="${user.xp}" id="admin-xp-${user.name}"></td>
-                        <td><input type="number" class="admin-input-small" value="${user.streak}" id="admin-str-${user.name}"></td>
-                        <td><input type="number" class="admin-input-small" value="${user.gems}" id="admin-gem-${user.name}"></td>
-                        <td><input type="number" class="admin-input-small" value="${user.hearts}" id="admin-hrt-${user.name}"></td>
-                        <td>
-                            <button class="admin-btn btn-save" onclick="saveUserFromAdmin('${user.name}')">💾</button>
-                            <button class="admin-btn btn-delete" onclick="deleteUserFromAdmin('${user.name}')">🗑️</button>
-                        </td>
-                    `;
-                    listBody.appendChild(tr);
-                }
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${user.name}</td>
+                    <td><input type="number" class="admin-input-small" value="${user.xp}" id="admin-xp-${user.name}"></td>
+                    <td><input type="number" class="admin-input-small" value="${user.streak}" id="admin-str-${user.name}"></td>
+                    <td><input type="number" class="admin-input-small" value="${user.gems}" id="admin-gem-${user.name}"></td>
+                    <td><input type="number" class="admin-input-small" value="${user.hearts}" id="admin-hrt-${user.name}"></td>
+                    <td><button class="admin-btn btn-save" onclick="saveUserFromAdmin('${user.name}')">💾</button></td>
+                `;
+                listBody.appendChild(tr);
             });
         }
 
@@ -1179,16 +1076,8 @@
             globalUsers[uName].streak = parseInt(document.getElementById(`admin-str-${uName}`).value) || 0;
             globalUsers[uName].gems = parseInt(document.getElementById(`admin-gem-${uName}`).value) || 0;
             globalUsers[uName].hearts = parseInt(document.getElementById(`admin-hrt-${uName}`).value) || 0;
-            
-            db.ref('users/' + uName).set(globalUsers[uName]);
+            syncUserToFirebase();
             alert("Yangilandi!");
-        }
-
-        function deleteUserFromAdmin(uName) {
-            if (uName === currentUserName) return alert("O'zingizni o'chira olmaysiz!");
-            if (confirm("O'chirilsinmi?")) {
-                db.ref('users/' + uName).remove();
-            }
         }
 
         function addNewQuestionFromAdmin() {
@@ -1196,23 +1085,12 @@
             let diff = document.getElementById('new-q-diff').value;
             let enVal = document.getElementById('new-q-en').value.trim();
             let uzVal = document.getElementById('new-q-uz').value.trim();
-
             if (!enVal || !uzVal) return alert("Ma'lumot to'liq emas!");
-
-            if (!database[diff]) database[diff] = {};
-            if (!database[diff][cat]) database[diff][cat] = [];
-
-            database[diff][cat].push({ en: enVal, uz: uzVal });
             
-            db.ref('database').set(database, (error) => {
-                if(!error) {
-                    alert("Savol qo'shildi!");
-                    document.getElementById('new-q-en').value = "";
-                    document.getElementById('new-q-uz').value = "";
-                    currentIndex = 0;
-                    shuffledIndices = [];
-                }
-            });
+            database[diff][cat].push({ en: enVal, uz: uzVal });
+            localStorage.setItem('local_duolingo_db', JSON.stringify(database));
+            if (isFirebaseConnected) db.ref('database').set(database);
+            alert("Savol qo'shildi!");
         }
 
         window.onload = initApp;
