@@ -127,20 +127,6 @@
             border: 2px solid #84d8ff;
         }
 
-        .admin-toggle-btn {
-            background-color: #f7f7f7;
-            color: #777;
-            border: 2px solid #e5e5e5;
-            padding: 12px;
-            border-radius: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            width: 100%;
-            text-transform: uppercase;
-            font-size: 12px;
-        }
-        .admin-toggle-btn:hover { background-color: #e5e5e5; color: #3c3c3c; }
-
         /* Main Content Layout */
         .main-content {
             flex: 1;
@@ -375,9 +361,6 @@
                 <li class="nav-item"><button class="nav-btn" onclick="openLeaderboard()">🏆 Reyting</button></li>
             </ul>
         </div>
-        <div>
-            <button class="admin-toggle-btn" onclick="openAdminScreen()">⚙️ Admin Panel</button>
-        </div>
     </aside>
 
     <!-- Main Game Section -->
@@ -608,6 +591,18 @@
                 db.ref('database').on('value', s => { if(s.exists()){ database = s.val(); localStorage.setItem('local_duolingo_db', JSON.stringify(database)); } checkUserSession(); });
                 db.ref('users').on('value', s => { if(s.exists()){ globalUsers = s.val(); localStorage.setItem('local_duolingo_users', JSON.stringify(globalUsers)); } checkUserSession(); });
             } else { checkUserSession(); }
+
+            // URL orqali admin panelni ochishni tekshirish (?mode=admin)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('mode') === 'admin') {
+                let p = prompt("Admin parolini kiriting:");
+                if (p && p.trim() === "admin123") {
+                    document.getElementById('admin-screen').style.display='flex';
+                    renderAdminUsers();
+                } else {
+                    alert("❌ Parol noto'g'ri!");
+                }
+            }
         }
 
         function checkUserSession() {
@@ -814,17 +809,13 @@
         }
         function closeLeaderboard() { document.getElementById('leaderboard-modal').style.display='none'; }
 
-        function openAdminScreen() {
-            let p = prompt("Admin parolini kiriting:");
-            if (p === null) return;
-            if (p.trim() === "AlphaUz13") {
-                document.getElementById('admin-screen').style.display='flex';
-                renderAdminUsers();
-            } else {
-                alert("❌ Parol noto'g'ri!");
-            }
+        function closeAdminScreen() { 
+            // Admin paneldan chiqqanda URL ni tozalab qo'yish
+            window.history.replaceState({}, document.title, window.location.pathname);
+            document.getElementById('admin-screen').style.display='none'; 
+            updateUI(); 
+            loadQuestion(); 
         }
-        function closeAdminScreen() { document.getElementById('admin-screen').style.display='none'; updateUI(); loadQuestion(); }
 
         function renderAdminUsers() {
             let listBody = document.getElementById('admin-users-list'); listBody.innerHTML = "";
