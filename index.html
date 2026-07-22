@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Duolingo - O'zbekcha Pro</title>
+    <title>Duolingo - Ultimate Edition & Admin Mode</title>
     <style>
         * {
             margin: 0;
@@ -103,6 +103,20 @@
             background-color: #ddf4ff;
             color: #1cb0f6;
             border: 2px solid #84d8ff;
+        }
+
+        .admin-toggle-btn {
+            background-color: #3c3c3c;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            text-transform: uppercase;
+            font-size: 13px;
         }
 
         /* Main Content */
@@ -312,6 +326,7 @@
             color: #afafaf;
             font-weight: 800;
         }
+
         .option-card.selected .option-badge {
             border-color: #84d8ff;
             color: #1cb0f6;
@@ -357,7 +372,6 @@
             cursor: not-allowed;
         }
 
-        /* Feedback Boxes Styled Like Duolingo */
         .feedback {
             width: 100%;
             margin-top: 20px;
@@ -384,7 +398,7 @@
             border: 2px solid #ffc1c2;
         }
 
-        /* Leaderboard / Shop Modals */
+        /* Modals */
         .modal {
             display: none;
             position: fixed;
@@ -400,11 +414,12 @@
             background: white;
             padding: 35px;
             border-radius: 28px;
-            width: 90%;
-            max-width: 500px;
+            width: 95%;
+            max-width: 650px;
             box-shadow: 0 12px 0 #ccc;
             border: 2px solid #e5e5e5;
-            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-content h2 {
@@ -412,28 +427,89 @@
             font-weight: 800;
             margin-bottom: 20px;
             color: #3c3c3c;
+            text-align: center;
         }
 
-        .leaderboard-table {
+        .leaderboard-table, .admin-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
         }
 
-        .leaderboard-table th, .leaderboard-table td {
-            padding: 14px 10px;
+        .leaderboard-table th, .leaderboard-table td, .admin-table th, .admin-table td {
+            padding: 12px 8px;
             text-align: left;
             border-bottom: 2px solid #e5e5e5;
-            font-size: 16px;
+            font-size: 15px;
+            font-weight: 700;
         }
 
-        .leaderboard-table th {
+        .leaderboard-table th, .admin-table th {
             color: #afafaf;
             font-weight: 700;
         }
 
-        .leaderboard-table td {
+        .admin-input {
+            width: 60px;
+            padding: 6px;
+            border: 2px solid #e5e5e5;
+            border-radius: 6px;
             font-weight: 700;
+        }
+
+        .admin-btn-action {
+            background-color: #ff4b4b;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .admin-btn-save {
+            background-color: #58cc02;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* Form styling for adding questions */
+        .admin-form-group {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f7f7f7;
+            border-radius: 16px;
+            border: 2px solid #e5e5e5;
+            text-align: left;
+        }
+
+        .admin-form-group h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .admin-field {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+        }
+
+        .admin-field label {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 4px;
+        }
+
+        .admin-field input, .admin-field select {
+            padding: 10px;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
         }
 
         .close-btn {
@@ -482,6 +558,9 @@
                 </li>
             </ul>
         </div>
+        <div>
+            <button class="admin-toggle-btn" onclick="openAdminModal()">⚙️ Admin Panel</button>
+        </div>
     </aside>
 
     <!-- Main Section -->
@@ -496,7 +575,7 @@
                 <span class="stat-item" style="color: #ff9600;" title="Kunlik Streak">🔥 <span id="streak">0</span></span>
                 <span class="stat-item" style="color: #58cc02;" title="Tajriba ochkolari">✨ <span id="xp-points">0</span></span>
                 <span class="stat-item" style="color: #1cb0f6;" title="Olmoslar">💎 <span id="gems">0</span></span>
-                <span class="stat-item" style="color: #ff4b4b; cursor: pointer;" onclick="buyHearts()" title="Jonlar (Sotib olish uchun bosing)">❤️ <span id="hearts">5</span></span>
+                <span class="stat-item" style="color: #ff4b4b; cursor: pointer;" onclick="buyHearts()" title="Jonlar">❤️ <span id="hearts">5</span></span>
             </div>
         </header>
 
@@ -557,6 +636,61 @@
         </div>
     </div>
 
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="admin-modal">
+        <div class="modal-content">
+            <h2>⚙️ Duolingo Admin Boshqaruvi</h2>
+            
+            <div style="max-height: 250px; overflow-y: auto; border: 1px solid #e5e5e5; border-radius: 12px; margin-bottom: 20px;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Foydalanuvchi</th>
+                            <th>XP</th>
+                            <th>🔥</th>
+                            <th>💎</th>
+                            <th>Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-body">
+                        <!-- Dynamic users inside -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Add Question Form -->
+            <div class="admin-form-group">
+                <h3>➕ Yangi Savol Qo'shish</h3>
+                <div class="admin-field">
+                    <label>Bo'lim turi</label>
+                    <select id="new-q-cat">
+                        <option value="words">🔤 So'zlar bo'limi</option>
+                        <option value="sentences">💬 Gaplar bo'limi</option>
+                    </select>
+                </div>
+                <div class="admin-field">
+                    <label>Qiyinchilik darajasi</label>
+                    <select id="new-q-diff">
+                        <option value="easy">🟢 Oson</option>
+                        <option value="medium">🟡 O'rtacha</option>
+                        <option value="hard">🔴 Qiyin</option>
+                    </select>
+                </div>
+                <div class="admin-field">
+                    <label>Inglizcha qiymati (Masalan: Planet)</label>
+                    <input type="text" id="new-q-en" placeholder="English text...">
+                </div>
+                <div class="admin-field">
+                    <label>O'zbekcha tarjimasi (Masalan: Sayyora)</label>
+                    <input type="text" id="new-q-uz" placeholder="O'zbekcha tarjimasi...">
+                </div>
+                <button class="admin-btn-save" style="width:100%; padding: 12px; margin-top:5px;" onclick="addNewQuestionFromAdmin()">Bazaga Qo'shish</button>
+            </div>
+
+            <button class="close-btn" style="background:#ff4b4b; box-shadow:0 4px 0 #d93333;" onclick="closeAdminModal()">Yopish</button>
+        </div>
+    </div>
+
     <script>
         // Web Audio API
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -576,23 +710,20 @@
                 osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.24);
                 gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.6);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.6);
             } else if (type === 'wrong') {
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(180, audioCtx.currentTime);
                 osc.frequency.setValueAtTime(130, audioCtx.currentTime + 0.12);
                 gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.4);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.4);
             } else if (type === 'click') {
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(400, audioCtx.currentTime);
                 gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.04);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.04);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.04);
             }
         }
 
@@ -606,8 +737,8 @@
             }
         }
 
-        // DATABASE: 110 TA SO'Z VA GAPLAR JAMLANMASI (DUOLINGO STILIDA)
-        const database = {
+        // DATABASE: 210 TA SAVOLDAN IBORAT ULKAN BAZA (105 SO'Z, 105 GAP)
+        const defaultDatabase = {
             easy: {
                 words: [
                     { en: "Apple", uz: "Olma" }, { en: "Water", uz: "Suv" }, { en: "Book", uz: "Kitob" },
@@ -616,7 +747,12 @@
                     { en: "House", uz: "Uy" }, { en: "Car", uz: "Mashina" }, { en: "Pen", uz: "Ruchka" },
                     { en: "Tree", uz: "Daraxt" }, { en: "Milk", uz: "Sut" }, { en: "Door", uz: "Eshik" },
                     { en: "Boy", uz: "O'g'il bola" }, { en: "Girl", uz: "Qiz bola" }, { en: "Mother", uz: "Ona" },
-                    { en: "Father", uz: "Ota" }, { en: "School", uz: "Maktab" }
+                    { en: "Father", uz: "Ota" }, { en: "School", uz: "Maktab" }, { en: "Chair", uz: "Stul" },
+                    { en: "Table", uz: "Stol" }, { en: "Window", uz: "Deraza" }, { en: "City", uz: "Shahar" },
+                    { en: "Street", uz: "Ko'cha" }, { en: "Day", uz: "Kun" }, { en: "Night", uz: "Tun" },
+                    { en: "Money", uz: "Pul" }, { en: "Key", uz: "Kalit" }, { en: "Time", uz: "Vaqt" },
+                    { en: "Fish", uz: "Baliq" }, { en: "Bird", uz: "Qush" }, { en: "Clock", uz: "Soat" },
+                    { en: "River", uz: "Daryo" }, { en: "Sky", uz: "Osmon" }
                 ],
                 sentences: [
                     { en: "Hello, how are you?", uz: "Salom, qalaysiz?" },
@@ -629,11 +765,31 @@
                     { en: "I am a student.", uz: "Men talabaman." },
                     { en: "Thank you very much.", uz: "Sizga katta rahmat." },
                     { en: "See you later!", uz: "Keyinroq ko'rishguncha!" },
-                    { en: "I have a cat.", uz: "Mening mushugim bor." },
-                    { en: "She is a beautiful girl.", uz: "U chiroyli qiz." },
-                    { en: "He likes milk.", uz: "U sutni yaxshi ko'radi." },
+                    { en: "I have a big cat.", uz: "Mening katta mushugim bor." },
+                    { en: "She is a good girl.", uz: "U yaxshi qiz." },
+                    { en: "He drinks cold milk.", uz: "U sovuq sut ichadi." },
                     { en: "Open the door, please.", uz: "Eshikni oching, iltimos." },
-                    { en: "We live in a city.", uz: "Biz shaharda yashaymiz." }
+                    { en: "We live in a safe city.", uz: "Biz xavfsiz shaharda yashaymiz." },
+                    { en: "Where is my key?", uz: "Mening kalitim qayerda?" },
+                    { en: "The sun is very hot today.", uz: "Bugun quyosh juda issiq." },
+                    { en: "I read a book every night.", uz: "Men har kecha kitob o'qiyman." },
+                    { en: "This car is fast.", uz: "Bu mashina tezkor." },
+                    { en: "Give me a pen, please.", uz: "Menga ruchka bering, iltimos." },
+                    { en: "Birds can fly high.", uz: "Qushlar baland ucha oladi." },
+                    { en: "The river is clean.", uz: "Daryo musaffo va toza." },
+                    { en: "Look at the blue sky.", uz: "Moviy osmonga qara." },
+                    { en: "I have no money today.", uz: "Bugun mening pulim yo'q." },
+                    { en: "What time is it now?", uz: "Hozir soat necha bo'ldi?" },
+                    { en: "My father is a teacher.", uz: "Mening otam o'qituvchi." },
+                    { en: "My mother cooks delicious bread.", uz: "Onam shirin non yopadi." },
+                    { en: "Sit on the chair, please.", uz: "Stulga o'tiring, iltimos." },
+                    { en: "The window is open.", uz: "Deraza ochiq turibdi." },
+                    { en: "He is my best friend.", uz: "U mening eng yaqin do'stim." },
+                    { en: "This school is big.", uz: "Bu maktab juda katta." },
+                    { en: "Do you like apples?", uz: "Siz olmalarni yoqtirasizmi?" },
+                    { en: "I need some water.", uz: "Menga biroz suv kerak." },
+                    { en: "The moon is beautiful tonight.", uz: "Bugun tunda oy juda go'zal." },
+                    { en: "We love our beautiful family.", uz: "Biz go'zal oilamizni sevamiz." }
                 ]
             },
             medium: {
@@ -647,7 +803,15 @@
                     { en: "Dangerous", uz: "Xavfli" }, { en: "Different", uz: "Turli xil" },
                     { en: "Economy", uz: "Iqtisodiyot" }, { en: "Education", uz: "Ta'lim" },
                     { en: "Future", uz: "Kelajak" }, { en: "Healthy", uz: "Sog'lom" },
-                    { en: "Important", uz: "Muhim" }, { en: "Language", uz: "Til" }
+                    { en: "Important", uz: "Muhim" }, { en: "Language", uz: "Til" },
+                    { en: "Attention", uz: "E'tibor" }, { en: "Century", uz: "Asr" },
+                    { en: "Customer", uz: "Mijoz" }, { en: "Direction", uz: "Yo'nalish" },
+                    { en: "Discovery", uz: "Kashfiyot" }, { en: "Employee", uz: "Xodim" },
+                    { en: "Generation", uz: "Avlod" }, { en: "History", uz: "Tarix" },
+                    { en: "Industry", uz: "Sanoat" }, { en: "Management", uz: "Boshqaruv" },
+                    { en: "Performance", uz: "Ijro / Ko'rsatkich" }, { en: "Permission", uz: "Ruxsat" },
+                    { en: "Situation", uz: "Vaziyat" }, { en: "Treatment", uz: "Davolash / Munosabat" },
+                    { en: "Weapon", uz: "Qurol" }
                 ],
                 sentences: [
                     { en: "Where is the nearest bank?", uz: "Eng yaqin bank qayerda?" },
@@ -669,7 +833,22 @@
                     { en: "They want a bright future.", uz: "Ular yorug' kelajakni xohlashadi." },
                     { en: "Eating fruit is very healthy.", uz: "Meva yeyish juda sog'lom foydali." },
                     { en: "English is a global language.", uz: "Ingliz tili global tildir." },
-                    { en: "He has enough experience.", uz: "U yetarli tajribaga ega." }
+                    { en: "He has enough experience.", uz: "U yetarli tajribaga ega." },
+                    { en: "Pay attention to the rules.", uz: "Qoidalarga e'tibor bering." },
+                    { en: "This is a major discovery.", uz: "Bu juda katta kashfiyot." },
+                    { en: "The customer is always right.", uz: "Mijoz doimo haq." },
+                    { en: "We must change our direction.", uz: "Biz yo'nalishimizni o'zgartirishimiz shart." },
+                    { en: "The economy is growing fast.", uz: "Iqtisodiyot tez sur'atlar bilan o'smoqda." },
+                    { en: "He is a hard-working employee.", uz: "U o'ta mehnatkash xodim." },
+                    { en: "This generation loves gadgets.", uz: "Bu avlod gadjetlarni yaxshi ko'radi." },
+                    { en: "History teaches us lessons.", uz: "Tarix bizga saboq beradi." },
+                    { en: "We need formal permission.", uz: "Bizga rasmiy ruxsatnoma kerak." },
+                    { en: "The situation is critical now.", uz: "Hozir vaziyat juda jiddiy." },
+                    { en: "This treatment works well.", uz: "Bu davolash usuli yaxshi foyda beryapti." },
+                    { en: "Nuclear weapons are dangerous.", uz: "Yadro qurollari o'ta xavflidir." },
+                    { en: "The government approved the deal.", uz: "Hukumat kelishuvni tasdiqladi." },
+                    { en: "Society needs strict discipline.", uz: "Jamiyatga qat'iy intizom zarur." },
+                    { en: "The challenge was difficult.", uz: "Sinov juda qiyin edi." }
                 ]
             },
             hard: {
@@ -681,7 +860,17 @@
                     { en: "Consequence", uz: "Oqibat / Natija" }, { en: "Simultaneous", uz: "Bir vaqtda sodir bo'ladigan" },
                     { en: "Sustainable", uz: "Barqaror" }, { en: "Benevolent", uz: "Sahovatli / Mehribon" },
                     { en: "Collaborate", uz: "Hamkorlik qilmoq" }, { en: "Exaggerate", uz: "Bo'rttirib ko'rsatmoq" },
-                    { en: "Fluctuation", uz: "Tebranish / Beqarorlik" }
+                    { en: "Fluctuation", uz: "Tebranish / Beqarorlik" }, { en: "Annihilate", uz: "Yakson qilmoq" },
+                    { en: "Austerity", uz: "Iqtisodiy tejamkorlik" }, { en: "Conspicuous", uz: "Ko'zga tashlanadigan" },
+                    { en: "Deteriorate", uz: "Yomonlashmoq" }, { en: "Ephemeral", uz: "O'tkinchi / Umri qisqa" },
+                    { en: "Inevitably", uz: "Muqarrar ravishda" }, { en: "Magnanimous", uz: "Oliyjanob" },
+                    { en: "Obsolete", uz: "Eskirgan / Urfdan qolgan" }, { en: "Pragmatic", uz: "Amaliyatchi / Realist" },
+                    { en: "Quarantine", uz: "Karantin" }, { en: "Reconciliation", uz: "Yarashuv" },
+                    { en: "Scrutinize", uz: "Sinchkovlik bilan tekshirmoq" }, { en: "Spontaneous", uz: "O'z-o'zidan sodir bo'ladigan" },
+                    { en: "Trepidation", uz: "Xavotir / Qo'rquv" }, { en: "Vulnerable", uz: "Zaif / Himoyasiz" },
+                    { en: "Whimsical", uz: "Injiq / Sirlilikka boy" }, { en: "Zealous", uz: "G'ayratli / Fidoiy" },
+                    { en: "Juxtaposition", uz: "Yonma-yon qo'yish" }, { en: "Paradigm", uz: "Namuna / Model" },
+                    { en: "Sovereignty", uz: "Suverenitet / Mustaqillik" }
                 ],
                 sentences: [
                     { en: "New policies require extensive analysis.", uz: "Yangi siyosat keng qamrovli tahlilni talab qiladi." },
@@ -690,7 +879,7 @@
                     { en: "Continuous self-improvement leads to fulfillment.", uz: "Uzluksiz o'z ustida ishlash kamolotga olib keladi." },
                     { en: "Economic instability has severe repercussions.", uz: "Iqtisodiy beqarorlik jiddiy salbiy oqibatlarga ega." },
                     { en: "They seek an amicable solution to the dispute.", uz: "Ular nizoga tinch yo'l bilan yechim izlamoqdalar." },
-                    { en: "Misunderstanding nuances leads to offenses.", uz: "Nozikliklarni tushunmaslik xafa qilib qo'yishga olib keladi." },
+                    { en: "Misunderstanding nuances leads to offenses.", uz: "Nozikliklarni tushunmaslik xafa qilib qo'yishga olib levi." },
                     { en: "The government took drastic measures.", uz: "Hukumat keskin choralar ko'rdi." },
                     { en: "Courage to continue is what counts.", uz: "Davom etishga bo'lgan jasoratgina muhim hisoblanadi." },
                     { en: "Environmental degradation poses a huge threat.", uz: "Atrof-muhit yomonlashishi ulkan xavf tug'diradi." },
@@ -698,20 +887,35 @@
                     { en: "We must build a sustainable world.", uz: "Biz barqaror dunyo barpo etishimiz shart." },
                     { en: "His meticulous work structure surprised everyone.", uz: "Uning qunt bilan ishlash uslubi barchani hayratda qoldirdi." },
                     { en: "They collaborate with global tech giants.", uz: "Ular global texnologiya gigantlari bilan hamkorlik qilishadi." },
-                    { en: "Do not exaggerate the small mistakes.", uz: "Kichik xatolarni bo'rttirib yubormang." }
+                    { en: "Do not exaggerate the small mistakes.", uz: "Kichik xatolarni bo'rttirib yubormang." },
+                    { en: "The health conditions of the patient deteriorate quickly.", uz: "Bemorning sog'lig'i tezda yomonlashib bormoqda." },
+                    { en: "Plastic bags are ubiquitous in modern life.", uz: "Plastik paketlar zamonaviy hayotda hamma yerda mavjud." },
+                    { en: "Fame is ephemeral, but character endures.", uz: "Shon-shuhrat o'tkinchi, ammo xarakter mangu qoladi." },
+                    { en: "The company plans to eliminate obsolete systems.", uz: "Kompaniya eskirgan tizimlarni butunlay yo'q qilishni rejalashtirmoqda." },
+                    { en: "We need a pragmatic approach to the problem.", uz: "Muammoga nisbatan realisticha yondashuv kerak." },
+                    { en: "The two countries signed a historic reconciliation.", uz: "Ikki mamlakat tarixiy yarashuv bitimini imzoladi." },
+                    { en: "The custom officers scrutinize every single box.", uz: "Bojxona xodimlari har bir qutini sinchkovlik bilan tekshirishadi." },
+                    { en: "Children are vulnerable to internet dangers.", uz: "Bolalar internet xavflari qarshisida zaifdirlar." },
+                    { en: "Perseverance guarantees definitive long-term victory.", uz: "Matonat va qat'iyat uzoq muddatli aniq g'alabani kafolatlaydi." },
+                    { en: "This cognitive paradigm shifts our worldview.", uz: "Ushbu aqliy namuna dunyoqarashimizni o'zgartirib yuboradi." },
+                    { en: "The simultaneous translation was perfectly executed.", uz: "Sinxron tarjima mukammal darajada amalga oshirildi." },
+                    { en: "Every action has an inevitable consequence.", uz: "Har bir harakatning muqarrar oqibati bor." },
+                    { en: "He made a magnanimous donation to charity.", uz: "U xayriya ishlariga juda oliyjanob ehson qildi." },
+                    { en: "Price fluctuation creates financial panic.", uz: "Narxlar tebranishi moliyaviy vahima keltirib chiqaradi." },
+                    { en: "They want to defend national sovereignty.", uz: "Ular milliy mustaqillikni himoya qilishni xohlashadi." },
+                    { en: "His spontaneous decision saved the team.", uz: "Uning to'satdan qabul qilgan qarori jamoani qutqardi." },
+                    { en: "Austerity plans triggered public protests.", uz: "Tejamkorlik rejalari ommaviy noroziliklarga sabab bo'ldi." },
+                    { en: "She walked onto the stage with trepidation.", uz: "U sahnaga katta xavotir va hayajon bilan qadam qo'ydi." },
+                    { en: "The juxtaposition of light and shadow is brilliant.", uz: "Yorug'lik va soyaning yonma-yon qo'yilishi ajoyib chiqqan." },
+                    { en: "The enemy base was completely annihilated.", uz: "Dushman bazasi butunlay yakson qilindi." }
                 ]
             }
         };
 
-        // USER STATE
+        // USER STATE INITIALIZATION
         let userData = {
-            name: "Foydalanuvchi",
-            gems: 50,
-            xp: 0,
-            streak: 0,
-            hearts: 5,
-            unlockedMedium: false,
-            unlockedHard: false
+            name: "Foydalanuvchi", gems: 50, xp: 0, streak: 0, hearts: 5,
+            unlockedMedium: false, unlockedHard: false
         };
 
         let currentCategory = 'words';
@@ -719,17 +923,22 @@
         let currentIndex = 0;
         let selectedOptionIndex = null;
         let generatedOptions = [];
+        let database = JSON.parse(localStorage.getItem('duolingo_custom_db')) || defaultDatabase;
 
         function initData() {
             const saved = localStorage.getItem('duolingo_ultra_user');
             if (saved) {
                 userData = JSON.parse(saved);
-                // Har safar kirganda jon nollanib qolgan bo'lsa minimal 1 ta beramiz
                 if(userData.hearts <= 0) userData.hearts = 1;
             } else {
                 let pName = prompt("Duolingo olamiga xush kelibsiz! Ismingizni kiriting:", "Siz");
                 if (pName) userData.name = pName.trim();
                 saveData();
+            }
+            
+            // Generate bot leaderboard if empty
+            if(!localStorage.getItem('duolingo_ultra_board')) {
+                updateLeaderboardStorage();
             }
             updateUI();
         }
@@ -739,9 +948,18 @@
             updateLeaderboardStorage();
         }
 
+        function saveDatabase() {
+            localStorage.setItem('duolingo_custom_db', JSON.stringify(database));
+        }
+
         function changeName() {
             let pName = prompt("Yangi ismingizni kiriting:", userData.name);
             if (pName && pName.trim() !== "") {
+                // Remove old name entry in board
+                let board = JSON.parse(localStorage.getItem('duolingo_ultra_board') || "[]");
+                board = board.filter(u => u.name !== userData.name);
+                localStorage.setItem('duolingo_ultra_board', JSON.stringify(board));
+                
                 userData.name = pName.trim();
                 saveData();
                 updateUI();
@@ -755,12 +973,10 @@
             document.getElementById('xp-points').innerText = userData.xp;
             document.getElementById('hearts').innerText = userData.hearts;
 
-            // Progress Bar top dynamic
             const list = getCurrentList();
-            let percent = ((currentIndex) / list.length) * 100;
+            let percent = list.length > 0 ? ((currentIndex) / list.length) * 100 : 0;
             document.getElementById('top-progress-bar').style.width = `${percent}%`;
 
-            // Difficulty UI status
             const medStat = document.getElementById('medium-status');
             if (userData.unlockedMedium) {
                 medStat.innerText = "Ochiq";
@@ -796,10 +1012,7 @@
                         userData.unlockedMedium = true;
                         saveData();
                     } else return;
-                } else {
-                    alert("Sizga kamida 500 ta olmos kerak!");
-                    return;
-                }
+                } else { alert("Sizga kamida 500 ta olmos kerak!"); return; }
             }
 
             if (diff === 'hard' && !userData.unlockedHard) {
@@ -809,10 +1022,7 @@
                         userData.unlockedHard = true;
                         saveData();
                     } else return;
-                } else {
-                    alert("Sizga kamida 1500 ta olmos kerak!");
-                    return;
-                }
+                } else { alert("Sizga kamida 1500 ta olmos kerak!"); return; }
             }
 
             currentDifficulty = diff;
@@ -841,7 +1051,6 @@
             let options = [correctAnswer];
             let pool = [];
             
-            // Hamma darajalardan chalg'ituvchi variantlarni yig'ish
             Object.keys(database).forEach(d => {
                 database[d][currentCategory].forEach(item => {
                     if (item.uz !== correctAnswer && !options.includes(item.uz)) {
@@ -856,15 +1065,40 @@
                 options.push(pool.pop());
             }
 
+            // Fallback options if database lacks elements
+            while (options.length < 4) {
+                options.push("Noto'g'ri variant " + (options.length + 1));
+            }
+
             return options.sort(() => Math.random() - 0.5);
+        }
+
+        // Randomly shuffle current list elements so questions don't repeat in the exact same sequence
+        let shuffledIndices = [];
+        function getShuffledIndex() {
+            const list = getCurrentList();
+            if (shuffledIndices.length !== list.length) {
+                shuffledIndices = Array.from({length: list.length}, (_, i) => i);
+                shuffledIndices.sort(() => Math.random() - 0.5);
+            }
+            return shuffledIndices[currentIndex];
         }
 
         function loadQuestion() {
             const list = getCurrentList();
-            if (currentIndex >= list.length) currentIndex = 0;
+            if (list.length === 0) {
+                document.getElementById('question-text').innerText = "Ushbu bo'limda hozircha savollar yo'q. Admin panel orqali qo'shing!";
+                document.getElementById('options-container').innerHTML = '';
+                return;
+            }
+            if (currentIndex >= list.length) {
+                currentIndex = 0;
+                shuffledIndices = [];
+            }
 
-            const currentItem = list[currentIndex];
-            document.getElementById('question-text').innerText = `"${currentItem.en}" iborasining tarjimasini toping:`;
+            let sIdx = getShuffledIndex();
+            const currentItem = list[sIdx];
+            document.getElementById('question-text').innerText = `"${currentItem.en}" iborasining to'g'ri tarjimasini toping:`;
 
             generatedOptions = buildOptions(currentItem.uz);
             const container = document.getElementById('options-container');
@@ -896,7 +1130,10 @@
         function speakCurrentText() {
             playSound('click');
             const list = getCurrentList();
-            speakText(list[currentIndex].en);
+            if (list.length > 0) {
+                let sIdx = getShuffledIndex();
+                speakText(list[sIdx].en);
+            }
         }
 
         function selectOption(idx, element) {
@@ -924,29 +1161,26 @@
                 return;
             }
 
-            // Agar jon qolmagan bo'lsa javob bera olmaydi
             if (userData.hearts <= 0) {
                 alert("Sizda jon qolmadi! Davom etish uchun olmos evaziga jon sotib oling (❤️ belgisini bosing).");
                 return;
             }
 
-            const currentItem = list[currentIndex];
+            let sIdx = getShuffledIndex();
+            const currentItem = list[sIdx];
 
             if (generatedOptions[selectedOptionIndex] === currentItem.uz) {
                 playSound('correct');
                 feedback.innerHTML = `<span>🎉</span> <div><b>Ajoyib ish!</b> To'g'ri bajarildi.</div>`;
                 feedback.className = "feedback correct";
 
-                // Mukofot hisoblash
-                let gainedXP = 15;
-                let gainedGems = 5;
+                let gainedXP = 15; let gainedGems = 5;
                 if (currentDifficulty === 'medium') { gainedXP = 25; gainedGems = 10; }
                 if (currentDifficulty === 'hard') { gainedXP = 40; gainedGems = 20; }
                 
                 userData.xp += gainedXP;
                 userData.gems += gainedGems;
                 userData.streak += 1;
-                
                 saveData();
             } else {
                 playSound('wrong');
@@ -954,8 +1188,7 @@
                 feedback.className = "feedback wrong";
                 
                 userData.streak = 0; 
-                userData.hearts -= 1; // Jon yo'qotiladi
-                
+                userData.hearts -= 1;
                 saveData();
             }
 
@@ -978,29 +1211,24 @@
                     saveData();
                     updateUI();
                 }
-            } else {
-                alert("Jon sotib olish uchun sizda yetarli olmos yo'q (kamida 30 💎 kerak).");
-            }
+            } else { alert("Jon sotib olish uchun sizda yetarli olmos yo'q (kamida 30 💎 kerak)."); }
         }
 
-        // LEADERBOARD LOGIC
+        // LEADERBOARD LOGIC WITH MULTIPLE USERS
         function updateLeaderboardStorage() {
             let board = JSON.parse(localStorage.getItem('duolingo_ultra_board') || "[]");
+            
+            // Sync current user
             let found = board.find(u => u.name === userData.name);
             if (found) {
                 found.xp = userData.xp;
                 found.streak = userData.streak;
                 found.gems = userData.gems;
             } else {
-                board.push({
-                    name: userData.name,
-                    xp: userData.xp,
-                    streak: userData.streak,
-                    gems: userData.gems
-                });
+                board.push({ name: userData.name, xp: userData.xp, streak: userData.streak, gems: userData.gems });
             }
             
-            // Bot raqobatchilar qo'shish
+            // Add initial bot participants if board is small
             if (board.length < 4) {
                 board.push({ name: "Jasur_Duolingo", xp: 450, streak: 12, gems: 890 });
                 board.push({ name: "Madina_Polyglot", xp: 1250, streak: 28, gems: 2400 });
@@ -1030,13 +1258,109 @@
                 `;
                 tbody.appendChild(tr);
             });
-
             document.getElementById('leaderboard-modal').style.display = 'flex';
         }
 
         function closeLeaderboard() {
             playSound('click');
             document.getElementById('leaderboard-modal').style.display = 'none';
+        }
+
+        // --- ADMIN MODE LOGIC ---
+        function openAdminModal() {
+            playSound('click');
+            renderAdminUsers();
+            document.getElementById('admin-modal').style.display = 'flex';
+        }
+
+        function closeAdminModal() {
+            playSound('click');
+            document.getElementById('admin-modal').style.display = 'none';
+        }
+
+        function renderAdminUsers() {
+            let board = JSON.parse(localStorage.getItem('duolingo_ultra_board') || "[]");
+            const tbody = document.getElementById('admin-users-body');
+            tbody.innerHTML = '';
+
+            board.forEach((user, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><span style="font-size:13px; color:#555;">${user.name}</span></td>
+                    <td><input type="number" class="admin-input" id="ad-xp-${idx}" value="${user.xp}"></td>
+                    <td><input type="number" class="admin-input" id="ad-st-${idx}" value="${user.streak}"></td>
+                    <td><input type="number" class="admin-input" id="ad-gm-${idx}" value="${user.gems}"></td>
+                    <td>
+                        <button class="admin-btn-save" onclick="saveUserFromAdmin(${idx}, '${user.name}')">💾</button>
+                        <button class="admin-btn-action" onclick="deleteUserFromAdmin('${user.name}')">❌</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function saveUserFromAdmin(idx, name) {
+            let board = JSON.parse(localStorage.getItem('duolingo_ultra_board') || "[]");
+            let user = board.find(u => u.name === name);
+            
+            if (user) {
+                user.xp = parseInt(document.getElementById(`ad-xp-${idx}`).value) || 0;
+                user.streak = parseInt(document.getElementById(`ad-st-${idx}`).value) || 0;
+                user.gems = parseInt(document.getElementById(`ad-gm-${idx}`).value) || 0;
+                
+                // Agar o'zimizning hisob o'zgartirilgan bo'lsa, joriy holatni ham yangilaymiz
+                if (name === userData.name) {
+                    userData.xp = user.xp;
+                    userData.streak = user.streak;
+                    userData.gems = user.gems;
+                    localStorage.setItem('duolingo_ultra_user', JSON.stringify(userData));
+                }
+                
+                localStorage.setItem('duolingo_ultra_board', JSON.stringify(board));
+                alert(`${name} muvaffaqiyatli tahrirlandi!`);
+                renderAdminUsers();
+                updateUI();
+            }
+        }
+
+        function deleteUserFromAdmin(name) {
+            if (name === userData.name) {
+                alert("Siz o'z hisobingizni o'chira olmaysiz!");
+                return;
+            }
+            if (confirm(`${name} ismli foydalanuvchini ro'yxatdan o'chirishni xohlaysizmi?`)) {
+                let board = JSON.parse(localStorage.getItem('duolingo_ultra_board') || "[]");
+                board = board.filter(u => u.name !== name);
+                localStorage.setItem('duolingo_ultra_board', JSON.stringify(board));
+                alert("Foydalanuvchi muvaffaqiyatli o'chirildi.");
+                renderAdminUsers();
+            }
+        }
+
+        function addNewQuestionFromAdmin() {
+            const cat = document.getElementById('new-q-cat').value;
+            const diff = document.getElementById('new-q-diff').value;
+            const enVal = document.getElementById('new-q-en').value.trim();
+            const uzVal = document.getElementById('new-q-uz').value.trim();
+
+            if (!enVal || !uzVal) {
+                alert("Iltimos, inglizcha va o'zbekcha maydonlarni to'ldiring!");
+                return;
+            }
+
+            database[diff][cat].push({ en: enVal, uz: uzVal });
+            saveDatabase();
+            
+            alert(`Yangi savol muvaffaqiyatli qo'shildi! (${diff.toUpperCase()} -> ${cat.toUpperCase()})`);
+            
+            // Formani tozalash
+            document.getElementById('new-q-en').value = '';
+            document.getElementById('new-q-uz').value = '';
+            
+            // Savollarni qayta yuklash
+            shuffledIndices = [];
+            loadQuestion();
+            updateUI();
         }
 
         window.onload = () => {
