@@ -490,9 +490,13 @@
     <div class="modal" id="leaderboard-modal"><div class="modal-content"><h2>🏆 Oltin Liga Reytingi</h2><table class="leaderboard-table"><thead><tr><th>#</th><th>Ism</th><th>✨ XP</th><th>🔥 Streak</th><th>💎 Olmos</th></tr></thead><tbody id="leaderboard-body"></tbody></table><button class="close-btn" onclick="closeLeaderboard()">Yopish</button></div></div>
 
     <script>
-        const firebaseConfig = { apiKey: "YOUR_API_KEY", authDomain: "YOUR_PROJECT_ID.firebaseapp.com", databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com", projectId: "YOUR_PROJECT_ID" };
+        // duolingo-60448 Firebase Config
+        const firebaseConfig = { 
+            databaseURL: "https://duolingo-60448-default-rtdb.firebaseio.com", 
+            projectId: "duolingo-60448" 
+        };
         let isFirebaseConnected = false, db = null;
-        try { if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_")) { firebase.initializeApp(firebaseConfig); db = firebase.database(); isFirebaseConnected = true; } } catch(e){}
+        try { if (firebaseConfig.databaseURL) { firebase.initializeApp(firebaseConfig); db = firebase.database(); isFirebaseConnected = true; } } catch(e){}
 
         // 102 TA KATTA SAVOL BAZASI
         const defaultDatabase = {
@@ -504,7 +508,7 @@
                     { en: "Window", uz: "Deraza" }, { en: "Table", uz: "Stol" }, { en: "Chair", uz: "Stul" }, { en: "Hand", uz: "Qo'l" }, { en: "Eye", uz: "Ko'z" },
                     { en: "Food", uz: "Ovqat" }, { en: "Bread", uz: "Non" }, { en: "Egg", uz: "Tuxum" }, { en: "Tea", uz: "Choy" }, { en: "Ball", uz: "To'p" },
                     { en: "School", uz: "Maktab" }, { en: "Teacher", uz: "O'qituvchi" }, { en: "Student", uz: "O'quvchi" }, { en: "Friend", uz: "Do'st" }, { en: "Family", uz: "Oila" },
-                    { en: "Father", uz: "Ota" }, { en: "Mother", uz: "Ona" }, { en: "Brother", uz: "Aka / uka" }, { en: "Sister", uz: "Opa / singil" }, { en: "Apple", uz: "Olma" }
+                    { en: "Father", uz: "Ota" }, { en: "Mother", uz: "Ona" }, { en: "Brother", uz: "Aka / uka" }, { en: "Sister", uz: "Opa / singil" }
                 ],
                 sentences: [
                     { en: "Hello, how are you?", uz: "Salom, qalaysiz?" }, { en: "What is your name?", uz: "Ismingiz nima?" },
