@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Duolingo - Password Protected Admin Edition</title>
+    <title>Duolingo - Secure User Accounts & Admin Edition</title>
     <style>
         * {
             margin: 0;
@@ -282,7 +282,7 @@
         .feedback.correct { display: flex; background-color: #d7ffb8; color: #46a302; border: 2px solid #b8f28b; }
         .feedback.wrong { display: flex; background-color: #ffdfe0; color: #ea2b2b; border: 2px solid #ffc1c2; }
 
-        /* Modals */
+        /* Modals & Identity Screen */
         .modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 100;
@@ -291,6 +291,27 @@
         .modal-content {
             background: white; padding: 35px; border-radius: 28px; width: 95%; max-width: 600px;
         }
+
+        .auth-container {
+            display: flex; gap: 20px; margin-top: 20px;
+        }
+
+        .auth-box {
+            flex: 1; background: #f7f7f7; padding: 20px; border-radius: 18px; border: 2px solid #e5e5e5;
+        }
+
+        .auth-box h3 { margin-bottom: 15px; font-size: 18px; text-align: center; color: #1cb0f6; }
+
+        .auth-field { display: flex; flex-direction: column; margin-bottom: 12px; }
+        .auth-field label { font-size: 12px; font-weight: 700; color: #777; margin-bottom: 4px; }
+        .auth-field input { padding: 10px; border: 2px solid #e5e5e5; border-radius: 10px; font-weight: 600; font-size: 14px; }
+        .auth-field input:focus { border-color: #1cb0f6; outline: none; }
+
+        .auth-btn {
+            width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 800; color: white; cursor: pointer; text-transform: uppercase; margin-top: 5px;
+        }
+        .btn-login-submit { background-color: #1cb0f6; box-shadow: 0 4px 0 #1899d6; }
+        .btn-register-submit { background-color: #58cc02; box-shadow: 0 4px 0 #46a302; }
 
         .leaderboard-table {
             width: 100%; border-collapse: collapse; margin-top: 15px;
@@ -420,7 +441,7 @@
                     <div style="font-size: 10px; color: #afafaf; font-weight: 700;">TIZIMDAGI FOYDALANUVCHI:</div>
                     <div class="user-name" id="user-display-name">Yuklanmoqda...</div>
                 </div>
-                <button class="switch-user-btn" onclick="switchUserAccount()">Almashish</button>
+                <button class="switch-user-btn" onclick="openAuthModal()">Almashish</button>
             </div>
 
             <ul class="nav-list">
@@ -485,6 +506,46 @@
             </div>
         </div>
     </main>
+
+    <!-- AUTHENTICATION DIALOG (LOGIN & REGISTER) -->
+    <div class="modal" id="auth-modal" style="display: none; backdrop-filter: blur(5px);">
+        <div class="modal-content" style="max-width: 680px; border: 3px solid #e5e5e5;">
+            <h2 style="text-align: center; color: #3c3c3c; margin-bottom: 5px;">Duolingo Hisoblar Tizimi</h2>
+            <p style="text-align: center; color: #aaa; font-size: 14px; font-weight: 600; margin-bottom: 20px;">O'yindagi natijalarni saqlash uchun profilingizga kiring</p>
+            
+            <div class="auth-container">
+                <!-- LOGIN BOX -->
+                <div class="auth-box">
+                    <h3>🔑 Kirish</h3>
+                    <div class="auth-field">
+                        <label for="login-username">Foydalanuvchi ismi</label>
+                        <input type="text" id="login-username" placeholder="Ismingiz...">
+                    </div>
+                    <div class="auth-field">
+                        <label for="login-password">Parol</label>
+                        <input type="password" id="login-password" placeholder="Parolingiz...">
+                    </div>
+                    <button class="auth-btn btn-login-submit" onclick="handleLogin()">Kirish</button>
+                </div>
+
+                <!-- REGISTER BOX -->
+                <div class="auth-box">
+                    <h3>✨ Yangi Akkaunt</h3>
+                    <div class="auth-field">
+                        <label for="reg-username">Foydalanuvchi ismi</label>
+                        <input type="text" id="reg-username" placeholder="Yangi ism...">
+                    </div>
+                    <div class="auth-field">
+                        <label for="reg-password">Parol o'rnating</label>
+                        <input type="password" id="reg-password" placeholder="Maxfiy parol...">
+                    </div>
+                    <button class="auth-btn btn-register-submit" onclick="handleRegister()">Yaratish</button>
+                </div>
+            </div>
+            
+            <button class="close-btn" id="auth-close-cancel" style="background: #3c3c3c; display: none;" onclick="closeAuthModal()">Bekor qilish</button>
+        </div>
+    </div>
 
     <!-- ALOHIDA TO'LIQ EKRANLI ADMIN MODE (PASSWORD PROTECTED) -->
     <section id="admin-screen">
@@ -627,73 +688,99 @@
         
         let database = JSON.parse(localStorage.getItem('duolingo_custom_db')) || defaultDatabase;
         
+        // Default users now have baseline passwords too
         let globalUsers = JSON.parse(localStorage.getItem('duolingo_global_users')) || [
-            { name: "Javlon", xp: 120, streak: 5, gems: 600, hearts: 5, unlockedMedium: true, unlockedHard: false },
-            { name: "Jasur", xp: 450, streak: 12, gems: 890, hearts: 5, unlockedMedium: true, unlockedHard: true },
-            { name: "Madina", xp: 950, streak: 28, gems: 2400, hearts: 5, unlockedMedium: true, unlockedHard: true }
+            { name: "Javlon", pass: "1111", xp: 120, streak: 5, gems: 600, hearts: 5, unlockedMedium: true, unlockedHard: false },
+            { name: "Jasur", pass: "2222", xp: 450, streak: 12, gems: 890, hearts: 5, unlockedMedium: true, unlockedHard: true },
+            { name: "Madina", pass: "3333", xp: 950, streak: 28, gems: 2400, hearts: 5, unlockedMedium: true, unlockedHard: true }
         ];
         
         let currentUserName = localStorage.getItem('duolingo_current_user') || "";
 
         function initApp() {
-            if (!currentUserName || !globalUsers.find(u => u.name === currentUserName)) {
-                registerNewUserProcedure();
-            }
-            updateUI();
-            loadQuestion();
-        }
-
-        function registerNewUserProcedure() {
-            while (true) {
-                let name = prompt("Ismingizni kiriting:");
-                if (!name) {
-                    if(globalUsers.length > 0) {
-                        currentUserName = globalUsers[0].name;
-                        break;
-                    }
-                    name = "Mehmon";
-                }
-                name = name.trim();
-                
-                let exists = globalUsers.some(u => u.name.toLowerCase() === name.toLowerCase());
-                if (exists) {
-                    alert(`❌ Bu ism band! "${name}" ismi allaqachon ro'yxatdan o'tgan. Iltimos boshqa ism tanlang.`);
-                } else {
-                    let newUser = { name: name, xp: 0, streak: 0, gems: 100, hearts: 5, unlockedMedium: false, unlockedHard: false };
-                    globalUsers.push(newUser);
-                    currentUserName = name;
-                    saveAllData();
-                    break;
-                }
-            }
-        }
-
-        function switchUserAccount() {
-            let allNames = globalUsers.map(u => u.name).join(", ");
-            let target = prompt(`Kimning hisobiga o'tmoqchisiz?\nMavjud foydalanuvchilar: [ ${allNames} ]\nYoki yangi ism kiritsangiz yangi profil ochiladi.`);
-            
-            if (!target) return;
-            target = target.trim();
-
-            let found = globalUsers.find(u => u.name.toLowerCase() === target.toLowerCase());
-            if (found) {
-                currentUserName = found.name;
-                localStorage.setItem('duolingo_current_user', currentUserName);
-                currentIndex = 0; shuffledIndices = [];
-                updateUI(); loadQuestion();
+            let activeUser = globalUsers.find(u => u.name === currentUserName);
+            if (!currentUserName || !activeUser) {
+                openAuthModal(false); // Force authentication on load
             } else {
-                let exists = globalUsers.some(u => u.name.toLowerCase() === target.toLowerCase());
-                if (exists) {
-                    alert("❌ Bu ism band!");
-                } else {
-                    let newUser = { name: target, xp: 0, streak: 0, gems: 100, hearts: 5, unlockedMedium: false, unlockedHard: false };
-                    globalUsers.push(newUser);
-                    currentUserName = target;
-                    saveAllData();
-                    currentIndex = 0; shuffledIndices = [];
-                    updateUI(); loadQuestion();
-                }
+                updateUI();
+                loadQuestion();
             }
+        }
+
+        /* --- AUTHENTICATION ACTIONS --- */
+        function openAuthModal(allowCancel = true) {
+            document.getElementById('auth-modal').style.display = 'flex';
+            const cancelBtn = document.getElementById('auth-close-cancel');
+            if (allowCancel && currentUserName) {
+                cancelBtn.style.display = 'block';
+            } else {
+                cancelBtn.style.display = 'none';
+            }
+            // Clear fields
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('reg-username').value = '';
+            document.getElementById('reg-password').value = '';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').style.display = 'none';
+        }
+
+        function handleLogin() {
+            let uName = document.getElementById('login-username').value.trim();
+            let uPass = document.getElementById('login-password').value.trim();
+
+            if (!uName || !uPass) return alert("Iltimos, ism va parolni to'liq kiriting!");
+
+            let user = globalUsers.find(u => u.name.toLowerCase() === uName.toLowerCase());
+            
+            if (user) {
+                if (user.pass === uPass) {
+                    currentUserName = user.name;
+                    localStorage.setItem('duolingo_current_user', currentUserName);
+                    currentIndex = 0; shuffledIndices = [];
+                    closeAuthModal();
+                    updateUI(); loadQuestion();
+                    alert(`🎉 Xush kelibsiz, ${user.name}!`);
+                } else {
+                    alert("❌ Parol noto'g'ri! Qaytadan urinib ko'ring.");
+                }
+            } else {
+                alert(`❌ "${uName}" nomli foydalanuvchi topilmadi! O'ng tomondan yangi akkaunt yaratishingiz mumkin.`);
+            }
+        }
+
+        function handleRegister() {
+            let uName = document.getElementById('reg-username').value.trim();
+            let uPass = document.getElementById('reg-password').value.trim();
+
+            if (!uName || !uPass) return alert("Iltimos, yangi ism va parol kiriting!");
+            if (uName.toLowerCase() === "admin") return alert("Bu nom ostida ro'yxatdan o'tish taqiqlanadi.");
+
+            let exists = globalUsers.some(u => u.name.toLowerCase() === uName.toLowerCase());
+            if (exists) {
+                return alert(`❌ Bu ism band! "${uName}" allaqachon ro'yxatdan o'tgan.`);
+            }
+
+            let newUser = { 
+                name: uName, 
+                pass: uPass, 
+                xp: 0, 
+                streak: 0, 
+                gems: 100, 
+                hearts: 5, 
+                unlockedMedium: false, 
+                unlockedHard: false 
+            };
+            globalUsers.push(newUser);
+            currentUserName = uName;
+            saveAllData();
+            
+            currentIndex = 0; shuffledIndices = [];
+            closeAuthModal();
+            updateUI(); loadQuestion();
+            alert(`✨ Yangi profil yaratildi va tizimga kirildi: ${uName}`);
         }
 
         function getCurrentUserObj() {
@@ -900,7 +987,10 @@
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td><b style="color:#1cb0f6;">${user.name}</b></td>
+                    <td>
+                        <b style="color:#1cb0f6;">${user.name}</b>
+                        <div style="font-size:11px; color:#aaa;">Parol: ${user.pass}</div>
+                    </td>
                     <td><input type="number" class="admin-input-small" id="ad-xp-${idx}" value="${user.xp}"></td>
                     <td><input type="number" class="admin-input-small" id="ad-st-${idx}" value="${user.streak}"></td>
                     <td><input type="number" class="admin-input-small" id="ad-gm-${idx}" value="${user.gems}"></td>
