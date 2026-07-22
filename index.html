@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Duolingo - Ultimate Edition</title>
+    <title>Duolingo - Ultimate Edition (102 Savol)</title>
     <style>
         * {
             margin: 0;
@@ -61,14 +61,16 @@
         }
 
         .switch-user-btn {
-            background: #f7f7f7;
-            border: 2px solid #e5e5e5;
+            background: #ff4b4b;
+            color: white;
+            border: none;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 12px;
-            padding: 4px 8px;
+            font-size: 11px;
+            padding: 6px 10px;
             font-weight: 700;
         }
+        .switch-user-btn:hover { background-color: #d32f2f; }
 
         .profile-settings-btn {
             width: 100%;
@@ -352,9 +354,9 @@
             <div class="user-card">
                 <div>
                     <div style="font-size: 10px; color: #afafaf; font-weight: 700;">FOYDALANUVCHI:</div>
-                    <div class="user-name" id="user-display-name">Javlon</div>
+                    <div class="user-name" id="user-display-name">Mehmon</div>
                 </div>
-                <button class="switch-user-btn" onclick="openAuthModal()">Almashish</button>
+                <button class="switch-user-btn" onclick="logoutUser()">Chiqish</button>
             </div>
 
             <button class="profile-settings-btn" onclick="openProfileModal()">⚙️ Profilni Tahrirlash</button>
@@ -406,9 +408,10 @@
     </main>
 
     <!-- AUTH MODAL -->
-    <div class="modal" id="auth-modal">
+    <div class="modal" id="auth-modal" style="display: flex;">
         <div class="modal-content">
             <h2 style="text-align: center; margin-bottom: 20px;">Duolingo Hisoblar Tizimi</h2>
+            <p style="text-align: center; color: #777; font-size: 14px; margin-bottom: 15px;">Iltimos, o'z akkauntingizga kiring yoki yangi oching!</p>
             <div class="auth-container">
                 <div class="auth-box">
                     <h3>🔑 Kirish</h3>
@@ -491,7 +494,7 @@
         let isFirebaseConnected = false, db = null;
         try { if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_")) { firebase.initializeApp(firebaseConfig); db = firebase.database(); isFirebaseConnected = true; } } catch(e){}
 
-        // KENGAYTIRILGAN KATTA SAVOL BAZASI
+        // 102 TA KATTA SAVOL BAZASI
         const defaultDatabase = {
             easy: {
                 words: [
@@ -501,7 +504,7 @@
                     { en: "Window", uz: "Deraza" }, { en: "Table", uz: "Stol" }, { en: "Chair", uz: "Stul" }, { en: "Hand", uz: "Qo'l" }, { en: "Eye", uz: "Ko'z" },
                     { en: "Food", uz: "Ovqat" }, { en: "Bread", uz: "Non" }, { en: "Egg", uz: "Tuxum" }, { en: "Tea", uz: "Choy" }, { en: "Ball", uz: "To'p" },
                     { en: "School", uz: "Maktab" }, { en: "Teacher", uz: "O'qituvchi" }, { en: "Student", uz: "O'quvchi" }, { en: "Friend", uz: "Do'st" }, { en: "Family", uz: "Oila" },
-                    { en: "Father", uz: "Ota" }, { en: "Mother", uz: "Ona" }, { en: "Brother", uz: "Aka / uka" }, { en: "Sister", uz: "Opa / singil" }
+                    { en: "Father", uz: "Ota" }, { en: "Mother", uz: "Ona" }, { en: "Brother", uz: "Aka / uka" }, { en: "Sister", uz: "Opa / singil" }, { en: "Apple", uz: "Olma" }
                 ],
                 sentences: [
                     { en: "Hello, how are you?", uz: "Salom, qalaysiz?" }, { en: "What is your name?", uz: "Ismingiz nima?" },
@@ -522,9 +525,7 @@
                     { en: "Journey", uz: "Sayohat" }, { en: "Challenge", uz: "Sinov" }, { en: "Success", uz: "Muvaffaqiyat" },
                     { en: "Freedom", uz: "Erkinlik" }, { en: "Strength", uz: "Kuch" }, { en: "Courage", uz: "Jasorat" },
                     { en: "Creativity", uz: "Ijodkorlik" }, { en: "Imagination", uz: "Tasavvur" }, { en: "Memory", uz: "Xotira" },
-                    { en: "Solution", uz: "Yechim" }, { en: "Question", uz: "Savol" }, { en: "Answer", uz: "Javob" },
-                    { en: "Future", uz: "Kelajak" }, { en: "Present", uz: "Hozirgi vaqt" }, { en: "History", uz: "Tarix" }, { en: "Culture", uz: "Madaniyat" },
-                    { en: "Discovery", uz: "Kashfiyot" }, { en: "Invention", uz: "Ixtiro" }, { en: "Economy", uz: "Iqtisodiyot" }, { en: "Society", uz: "Jamiyat" }
+                    { en: "Solution", uz: "Yechim" }, { en: "Question", uz: "Savol" }, { en: "Answer", uz: "Javob" }
                 ],
                 sentences: [
                     { en: "Practice makes perfect.", uz: "Amaliyot mukammallikka yetaklaydi." },
@@ -570,41 +571,25 @@
         let database = defaultDatabase, globalUsers = defaultUsers, currentUserName = localStorage.getItem('duolingo_current_user') || "";
 
         function initApp() {
-            // Versiya yangilanganda eski xotirani tozalash va Javlonni avtomatik tanlash
-            if (!localStorage.getItem('duolingo_version_104')) {
-                localStorage.clear();
-                localStorage.setItem('duolingo_version_104', 'true');
-            }
-
-            if (!localStorage.getItem('duolingo_current_user')) {
-                localStorage.setItem('duolingo_current_user', 'Javlon');
-            }
-
-            currentUserName = localStorage.getItem('duolingo_current_user');
-
             if(localStorage.getItem('local_duolingo_users')) globalUsers = JSON.parse(localStorage.getItem('local_duolingo_users'));
-            else {
-                globalUsers = defaultUsers;
-                localStorage.setItem('local_duolingo_users', JSON.stringify(defaultUsers));
-            }
+            else { globalUsers = defaultUsers; localStorage.setItem('local_duolingo_users', JSON.stringify(defaultUsers)); }
             
             if(localStorage.getItem('local_duolingo_db')) database = JSON.parse(localStorage.getItem('local_duolingo_db'));
             else localStorage.setItem('local_duolingo_db', JSON.stringify(defaultDatabase));
 
-            if (!globalUsers[currentUserName]) {
-                currentUserName = "Javlon";
-                localStorage.setItem('duolingo_current_user', currentUserName);
-            }
-
             if (isFirebaseConnected) {
-                db.ref('database').on('value', s => { if(s.exists()){ database = s.val(); localStorage.setItem('local_duolingo_db', JSON.stringify(database)); } loadAppState(); });
-                db.ref('users').on('value', s => { if(s.exists()){ globalUsers = s.val(); localStorage.setItem('local_duolingo_users', JSON.stringify(globalUsers)); } loadAppState(); });
-            } else { loadAppState(); }
+                db.ref('database').on('value', s => { if(s.exists()){ database = s.val(); localStorage.setItem('local_duolingo_db', JSON.stringify(database)); } checkUserSession(); });
+                db.ref('users').on('value', s => { if(s.exists()){ globalUsers = s.val(); localStorage.setItem('local_duolingo_users', JSON.stringify(globalUsers)); } checkUserSession(); });
+            } else { checkUserSession(); }
         }
 
-        function loadAppState() {
-            updateUI(); 
-            if (shuffledIndices.length === 0) loadQuestion();
+        function checkUserSession() {
+            if (!currentUserName || !globalUsers[currentUserName]) {
+                openAuthModal(false);
+            } else {
+                updateUI();
+                if (shuffledIndices.length === 0) loadQuestion();
+            }
         }
 
         function openAuthModal(allowCancel = true) {
@@ -612,6 +597,12 @@
             document.getElementById('auth-close-cancel').style.display = (allowCancel && currentUserName) ? 'block' : 'none';
         }
         function closeAuthModal() { document.getElementById('auth-modal').style.display = 'none'; }
+
+        function logoutUser() {
+            localStorage.removeItem('duolingo_current_user');
+            currentUserName = "";
+            openAuthModal(false);
+        }
 
         function handleLogin() {
             let uName = document.getElementById('login-username').value.trim();
@@ -652,11 +643,11 @@
 
         function saveProfileChanges() {
             let user = globalUsers[currentUserName];
-            let oldPassPrompt = prompt("Xavfsizlik uchun amaldagi (eski) parolingizni kiriting:");
+            let oldPassPrompt = prompt("Xavfsizlik uchun amaldagi parolingizni kiriting:");
             if (!oldPassPrompt) return;
 
             if (oldPassPrompt.trim().toLowerCase() !== user.pass.toLowerCase()) {
-                return alert("❌ Parol noto'g'ri! Profil o'zgartirilmadi.");
+                return alert("❌ Parol noto'g'ri!");
             }
 
             let newName = document.getElementById('profile-display-name').value.trim();
@@ -714,6 +705,7 @@
         function loadQuestion() {
             resetFeedback();
             let user = globalUsers[currentUserName];
+            if(!user) return;
             if(user.hearts <= 0) { document.getElementById('question-text').innerText = "❤️ Jon tugadi! Sotib oling."; return; }
             let list = database[currentDifficulty][currentCategory];
             if(!list || list.length === 0) return;
@@ -742,7 +734,6 @@
             document.getElementById('check-btn').innerText = "Tekshirish"; document.getElementById('check-btn').disabled = true; isAnswerChecked = false;
         }
 
-        // Ovozli effektlar (Web Audio API orqali sintez qilinadi)
         function playSound(type) {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
